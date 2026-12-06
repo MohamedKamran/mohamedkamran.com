@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" role="img" aria-label="A tree with three levels. Three picks lead from the top to one action." width="680" height="250"><style>svg{--ink:#121211;--text:#2c2c29;--bg:#f3f3f0;--surface:#ebebe7;--soft:#6c6c67;--muted:#6c6c67;--faint:#92928c;--line:#c4c4be;--line-strong:#c4c4be;--accent:#143aa2;--accent-c:#143aa2;--accent-bg:#e2e7f2;--good:#2e7a52;--good-bg:#e3eee6;--bad:#a23314;--bad-bg:#f3e3dc;--s-base:#c4622f;--s-ilm:#143aa2;--sans:Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;overflow:visible}text{font-family:Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif}svg{width:100%;height:auto;display:block;overflow:visible}svg text{font-family:var(--sans);fill:var(--ink);letter-spacing:-.005em;font-size:13px}svg .soft{fill:var(--soft)}.box{fill:var(--bg);stroke:var(--line);stroke-width:1.2px}.hi{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5px}.ok{fill:var(--good-bg);stroke:var(--good);stroke-width:1.5px}.no{fill:var(--bad-bg);stroke:var(--bad);stroke-width:1.5px}.wire{stroke:var(--line);stroke-width:1.2px;fill:none}.wire-hi{stroke:var(--accent);stroke-width:2px;fill:none}.dash{stroke-dasharray:5 4}.arr{stroke:var(--soft);stroke-width:1.2px;fill:none;marker-end:url(#ah)}.arr-hi{stroke:var(--accent);stroke-width:1.6px;fill:none;marker-end:url(#ah-hi)}.dot{fill:var(--accent)}.ring{fill:none;stroke:var(--soft);stroke-width:1.2px}.ring-hi{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.6px}.curve{stroke:var(--accent);stroke-width:2px;fill:none}.axis{stroke:var(--soft);stroke-width:1.2px;fill:none}.tri{fill:var(--bad-bg);stroke:var(--bad);stroke-width:1.2px}.tri-ok{fill:var(--good-bg);stroke:var(--good);stroke-width:1.2px}.arc{fill:none;stroke-width:1.6px;stroke-dasharray:5 4}.arc.bad{stroke:var(--bad)}.arc.okk{stroke:var(--good)}.arc.far{stroke:var(--soft)}.arc.pick{stroke:var(--accent);stroke-width:2.4px;stroke-dasharray:none}svg.viz .ax{fill:var(--soft);font-size:12px}svg.viz .grid{stroke:var(--line);stroke-width:1px;stroke-dasharray:2 4}svg.viz .base{stroke:var(--soft);stroke-width:1px}svg.viz .l-base{stroke:var(--s-base);stroke-width:2px;fill:none}svg.viz .d-base{fill:var(--s-base);stroke:var(--bg);stroke-width:2px}svg.viz .l-ilm{stroke:var(--s-ilm);stroke-width:2px;fill:none}svg.viz .d-ilm{fill:var(--s-ilm);stroke:var(--bg);stroke-width:2px}svg.viz .end{fill:var(--ink);font-size:13px;font-weight:600}svg.viz .hit{fill:#0000;cursor:help;text-decoration:none}svg.viz .hit:hover,svg.viz .hit:focus,svg.viz .hit.on{fill:var(--ink);fill-opacity:.05;outline:none}</style>
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--soft)"/></marker>
+      <marker id="ah-hi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--accent)"/></marker>
+    </defs>
+  
+<path class="wire" d="M340 42 L100 82 M340 42 L340 82 M340 42 L460 82 M340 42 L580 82"/>
+<path class="wire-hi" d="M340 42 L220 82"/>
+<path class="wire" d="M220 110 L90 146 M220 110 L350 146"/>
+<path class="wire-hi" d="M220 110 L220 146"/>
+<path class="wire" d="M220 174 L90 210 M220 174 L350 210"/>
+<path class="wire-hi" d="M220 174 L220 210"/>
+<rect class="box" x="290" y="14" width="100" height="28" rx="8"/><text x="340" y="33" text-anchor="middle">all actions</text>
+<rect class="box" x="55" y="82" width="90" height="28" rx="8"/><text x="100" y="101" text-anchor="middle">files</text>
+<rect class="hi" x="175" y="82" width="90" height="28" rx="8"/><text x="220" y="101" text-anchor="middle">money</text>
+<rect class="box" x="295" y="82" width="90" height="28" rx="8"/><text x="340" y="101" text-anchor="middle">email</text>
+<rect class="box" x="415" y="82" width="90" height="28" rx="8"/><text x="460" y="101" text-anchor="middle">charts</text>
+<rect class="box" x="535" y="82" width="90" height="28" rx="8"/><text x="580" y="101" text-anchor="middle">… 255 shelves</text>
+<rect class="box" x="35" y="146" width="110" height="28" rx="8"/><text x="90" y="165" text-anchor="middle">invoices</text>
+<rect class="hi" x="165" y="146" width="110" height="28" rx="8"/><text x="220" y="165" text-anchor="middle">bank</text>
+<rect class="box" x="295" y="146" width="110" height="28" rx="8"/><text x="350" y="165" text-anchor="middle">tax</text>
+<rect class="box" x="30" y="210" width="120" height="28" rx="8"/><text x="90" y="229" text-anchor="middle">read statement</text>
+<rect class="hi" x="160" y="210" width="120" height="28" rx="8"/><text x="220" y="229" text-anchor="middle">match rows</text>
+<rect class="box" x="290" y="210" width="120" height="28" rx="8"/><text x="350" y="229" text-anchor="middle">find duplicates</text>
+<text x="450" y="170" style="font-size:16px;font-weight:700">3 small picks</text>
+<text x="450" y="192" class="soft">instead of searching</text>
+<text x="450" y="210" class="soft">every action</text>
+</svg>

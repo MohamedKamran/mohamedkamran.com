@@ -1,0 +1,16 @@
+[
+  {
+    "slug": "ilm",
+    "title": "Why ilm will change the token economics, and how I made it",
+    "date": "2026-11-24",
+    "description": "ilm turns the work an agent finishes into checked, reusable actions, then folds those actions into answers for jobs it has never seen.",
+    "minutes": 16
+  },
+  {
+    "slug": "meet-syntheo",
+    "title": "Meet Syntheo, the workspace for AI agents",
+    "date": "2026-09-27",
+    "description": "A developer environment and boardroom for AI agents, built for collaboration, security and control, and running on the subscriptions you already pay for.",
+    "minutes": 4
+  }
+]

@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f3f0">
+    <title>Mohamed Kamran</title>
+    <meta name="description" content="Mohamed Kamran is the founder of Quadropic, building AI that learns from experience.">
+    <meta property="og:title" content="Mohamed Kamran">
+    <meta property="og:description" content="Founder of Quadropic, building AI that learns from experience.">
+    <meta property="og:url" content="https://mohamedkamran.com/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:creator" content="@kamranthecaesar">
+    <link rel="canonical" href="https://mohamedkamran.com/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script>
+      // Decide the entrance before first paint: the full intro once per session,
+      // a quick staggered fade-in afterwards, nothing for reduced motion.
+      (() => {
+        const root = document.documentElement;
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        let seen = false;
+        try {
+          seen = sessionStorage.getItem("intro-seen") === "1";
+          sessionStorage.setItem("intro-seen", "1");
+        } catch {}
+        const intro = !seen && document.visibilityState !== "hidden";
+        root.classList.add(intro ? "is-intro" : "is-entering");
+        if (intro) document.querySelector('meta[name="theme-color"]').content = "#143aa2";
+        // Failsafe: never leave the page hidden if a script fails.
+        setTimeout(() => {
+          if (root.classList.contains("is-intro") || root.classList.contains("is-entering")) {
+            root.classList.remove("is-intro", "is-entering");
+            document.querySelector('meta[name="theme-color"]').content = "#f3f3f0";
+          }
+        }, 6000);
+      })();
+    </script>
+    <style>
+      /* ---------- Intro cover ---------- */
+
+      #site-intro {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 2;
+        place-items: center;
+        padding: 24px;
+        background: var(--accent, #143aa2);
+        box-shadow: 0 -28px 56px -18px rgba(18, 18, 17, 0.28);
+        color: #f3f3f0;
+        font: 500 clamp(1.75rem, 6vw, 3.5rem) / 1.02 var(--display, Georgia, serif);
+        font-feature-settings: "liga" 1, "dlig" 1;
+        letter-spacing: -0.02em;
+        cursor: pointer;
+        user-select: none;
+        -webkit-user-select: none;
+        will-change: transform;
+      }
+
+      html.is-intro #site-intro,
+      #site-intro.is-leaving {
+        display: grid;
+      }
+
+      #site-intro.is-leaving {
+        pointer-events: none;
+      }
+
+      .intro-wordmark {
+        position: relative;
+        min-inline-size: 0;
+        text-align: left;
+        opacity: 0;
+      }
+
+      #site-intro.is-ready .intro-wordmark {
+        opacity: 1;
+      }
+
+      .intro-greeting {
+        position: absolute;
+        inset-block-end: 100%;
+        inset-inline: 0;
+        margin: 0 0 0.65em;
+        font: 400 clamp(1rem, 2vw, 1.5rem) / 1.25 var(--sans, system-ui);
+        letter-spacing: normal;
+        text-align: center;
+        opacity: 0;
+      }
+
+      .intro-wave {
+        display: inline-block;
+        transform-origin: 70% 75%;
+      }
+
+      #site-intro.is-ready .intro-greeting {
+        animation: intro-rise 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      #site-intro.is-ready .intro-wave {
+        animation: intro-wave 1100ms cubic-bezier(0.37, 0, 0.3, 1) 140ms both;
+      }
+
+      .intro-name {
+        display: block;
+        visibility: hidden;
+      }
+
+      .intro-typed {
+        position: absolute;
+        inset: 0;
+        white-space: pre;
+      }
+
+      /* Caret: blinks while idle, holds solid while keys are landing. */
+      .intro-typed::after {
+        content: "";
+        display: inline-block;
+        block-size: 0.74em;
+        border-inline-start: 0.04em solid currentColor;
+        margin-inline-start: 0.04em;
+        margin-inline-end: -0.08em;
+        vertical-align: -0.04em;
+        animation: intro-caret 1s steps(1, end) infinite;
+      }
+
+      #site-intro.is-typing .intro-typed::after {
+        animation: none;
+      }
+
+      #site-intro.is-typed .intro-name {
+        visibility: inherit;
+      }
+
+      #site-intro.is-typed .intro-typed,
+      #site-intro.is-leaving .is-transferred {
+        visibility: hidden;
+      }
+
+      .intro-skip {
+        position: absolute;
+        inset-inline: 0;
+        inset-block-end: max(28px, env(safe-area-inset-bottom));
+        margin: 0;
+        color: rgba(243, 243, 240, 0.55);
+        font: 400 12px / 1.4 var(--sans, system-ui);
+        letter-spacing: 0.04em;
+        text-align: center;
+        opacity: 0;
+        transition: opacity 600ms ease 900ms;
+      }
+
+      #site-intro.is-ready .intro-skip {
+        opacity: 1;
+      }
+
+      #site-intro.is-leaving .intro-skip {
+        opacity: 0;
+        transition-delay: 0ms;
+        transition-duration: 160ms;
+      }
+
+      .masthead .is-intro-moving {
+        position: relative;
+        z-index: 3;
+        inline-size: fit-content;
+        max-inline-size: 100%;
+        transform-origin: top left;
+        will-change: transform;
+      }
+
+      /* ---------- Page entrance ---------- */
+
+      .masthead-greeting { --i: 0; }
+      .masthead h1 { --i: 1; }
+      .masthead .top-links { --i: 2; }
+      .sheet > .intro { --i: 3; }
+      #philosophy { --i: 4; }
+      #writing { --i: 5; }
+      #contact { --i: 6; }
+
+      :is(html.is-intro, html.is-entering) :is(.top-links, .sheet > section, .sheet > footer),
+      html.is-entering :is(.masthead-greeting, .masthead h1) {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      :is(html.is-intro, html.is-entering) .scratchpad {
+        opacity: 0;
+      }
+
+      html.is-settling :is(.masthead-greeting, .masthead h1, .top-links, .sheet > section, .sheet > footer) {
+        transition:
+          opacity 700ms cubic-bezier(0.33, 0, 0.2, 1),
+          transform 1000ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition-delay: calc(var(--i, 0) * 65ms);
+      }
+
+      html.is-intro.is-settling :is(.top-links, .sheet > section, .sheet > footer) {
+        transition-delay: calc((var(--i, 0) - 2) * 75ms);
+      }
+
+      html.is-settling .scratchpad {
+        transition: opacity 1600ms cubic-bezier(0.33, 0, 0.2, 1) 250ms;
+      }
+
+      @keyframes intro-rise {
+        from {
+          opacity: 0;
+          transform: translateY(0.5em);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @keyframes intro-wave {
+        0%, 100% { transform: rotate(0); }
+        15% { transform: rotate(16deg); }
+        30% { transform: rotate(-8deg); }
+        45% { transform: rotate(14deg); }
+        60% { transform: rotate(-4deg); }
+        75% { transform: rotate(8deg); }
+      }
+
+      @keyframes intro-caret {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+      }
+
+      .intro-skip-touch,
+      .intro-skip-mouse {
+        display: none;
+      }
+
+      @media (hover: hover) {
+        .intro-skip-mouse { display: inline; }
+      }
+
+      @media (hover: none) {
+        .intro-skip-touch { display: inline; }
+      }
+
+      @media print, (prefers-reduced-motion: reduce) {
+        #site-intro,
+        #site-intro.is-leaving {
+          display: none !important;
+        }
+
+        .masthead-greeting,
+        .masthead h1,
+        .top-links,
+        .sheet > section,
+        .sheet > footer,
+        .scratchpad {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+    <link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="site.css">
+  </head>
+  <body>
+    <canvas class="scratchpad" id="scratchpad" aria-hidden="true"></canvas>
+
+    <main class="sheet">
+      <div id="site-intro" aria-hidden="true">
+        <div class="intro-wordmark">
+          <p class="intro-greeting"><span class="intro-wave">👋</span> Hi, I’m</p>
+          <span class="intro-name">Mohamed Kamran</span>
+          <span class="intro-typed"></span>
+        </div>
+        <p class="intro-skip"><span class="intro-skip-mouse">Click or press any key to skip</span><span class="intro-skip-touch">Tap to skip</span></p>
+      </div>
+      <script>
+        (() => {
+          const root = document.documentElement;
+          const themeColor = document.querySelector('meta[name="theme-color"]');
+          const settleTime = 1700;
+
+          // Repeat visits: no cover, just a staggered fade-in once the page has painted.
+          if (root.classList.contains("is-entering")) {
+            requestAnimationFrame(() => requestAnimationFrame(settle));
+            return;
+          }
+          if (!root.classList.contains("is-intro")) return;
+
+          const cover = document.getElementById("site-intro");
+          const name = cover.querySelector(".intro-name");
+          const typed = cover.querySelector(".intro-typed");
+          const greeting = cover.querySelector(".intro-greeting");
+          const letters = Array.from(name.textContent);
+          const transfers = [];
+          const timers = new Set();
+          let skipped = false;
+          let revealed = false;
+          let wake = null;
+
+          const wait = (ms) => new Promise((resolve) => {
+            if (skipped) return resolve();
+            const id = setTimeout(() => {
+              timers.delete(id);
+              wake = null;
+              resolve();
+            }, ms);
+            timers.add(id);
+            wake = () => {
+              clearTimeout(id);
+              timers.delete(id);
+              resolve();
+            };
+          });
+
+          // Type in the real face only: waiting up to 900ms beats a visible font swap.
+          const fontsReady = Promise.race([
+            Promise.all([
+              document.fonts.load('500 48px "Cormorant Garamond"', name.textContent),
+              document.fonts.load('400 16px "Inter"', "Hi, I’m"),
+            ]).catch(() => {}),
+            new Promise((resolve) => setTimeout(resolve, 900)),
+          ]);
+
+          run();
+
+          async function run() {
+            await Promise.race([fontsReady, new Promise((resolve) => (wake = resolve))]);
+            if (revealed) return;
+            cover.classList.add("is-ready");
+            await wait(320);
+            if (revealed) return;
+            await type();
+            await wait(360);
+            reveal();
+          }
+
+          async function type() {
+            const random = mulberry(7);
+            cover.classList.add("is-typing");
+            for (let i = 1; i <= letters.length && !skipped; i++) {
+              typed.textContent = letters.slice(0, i).join("");
+              const next = letters[i];
+              // Human-ish cadence: slight jitter, a beat at the word break.
+              await wait(next === " " ? 100 : letters[i - 1] === " " ? 70 : 30 + random() * 28);
+            }
+            typed.textContent = name.textContent;
+            cover.classList.remove("is-typing");
+            cover.classList.add("is-typed");
+          }
+
+          function reveal() {
+            if (revealed) return;
+            revealed = true;
+            removeSkipListeners();
+            cover.classList.add("is-ready", "is-typed", "is-leaving");
+
+            const duration = skipped ? 720 : 920;
+            const easing = "cubic-bezier(0.76, 0, 0.24, 1)";
+            const height = cover.getBoundingClientRect().height || innerHeight;
+
+            for (const [source, target] of [
+              [greeting, document.querySelector(".masthead-greeting")],
+              [name, document.querySelector(".masthead h1")],
+            ]) {
+              const move = measureTransfer(source, target, height);
+              if (move) moveText(move, duration, easing);
+            }
+
+            const curtain = cover.animate(
+              [{ transform: "translateY(0)" }, { transform: "translateY(100%)" }],
+              { duration, easing, fill: "forwards" },
+            );
+
+            // Bring the page in behind the curtain as it clears the masthead.
+            setTimeout(() => {
+              themeColor.content = "#f3f3f0";
+              settle();
+            }, duration * 0.42);
+
+            curtain.finished.then(finish, finish);
+          }
+
+          // Map the cover's text onto its masthead twin, and work out when the
+          // curtain's edge crosses it so the colour flips exactly as paper shows.
+          function measureTransfer(source, target, height) {
+            if (!target?.animate) return;
+
+            const start = document.createRange();
+            const end = document.createRange();
+            start.selectNodeContents(source);
+            end.selectNodeContents(target);
+            const from = start.getBoundingClientRect();
+            const to = end.getBoundingClientRect();
+            if (!from.width || !to.width || to.top < 0 || to.bottom > innerHeight ||
+                start.getClientRects().length !== end.getClientRects().length) return;
+
+            const box = target.getBoundingClientRect();
+            const scale = from.width / to.width;
+            const x = from.left - box.left - (to.left - box.left) * scale;
+            const y = from.top - box.top - (to.top - box.top) * scale;
+
+            // In eased progress p, a point at local offset k sits at
+            // box.top + y(1-p) + k(scale(1-p) + p); the curtain edge is at height * p.
+            const crossing = (k) => {
+              for (let p = 0; p <= 1; p += 0.005) {
+                const at = box.top + y * (1 - p) + k * (scale * (1 - p) + p);
+                if (height * p >= at) return p;
+              }
+              return 1;
+            };
+            const top = to.top - box.top;
+            const bottom = to.bottom - box.top;
+            const enter = Math.min(0.98, crossing(top));
+            const leave = Math.min(1, Math.max(enter + 0.02, crossing(bottom)));
+
+            return {
+              source, target, enter, leave,
+              transform: `translate(${x}px, ${y}px) scale(${scale})`,
+              paper: getComputedStyle(source).color,
+              ink: getComputedStyle(target).color,
+            };
+          }
+
+          function moveText({ source, target, transform, paper, ink, enter, leave }, duration, easing) {
+            target.classList.add("is-intro-moving");
+            const animation = target.animate([
+              { offset: 0, transform, color: paper },
+              { offset: enter, color: paper },
+              { offset: leave, color: ink },
+              { offset: 1, transform: "none", color: ink },
+            ], { duration, easing, fill: "both" });
+            source.classList.add("is-transferred");
+            transfers.push({ source, target, animation });
+          }
+
+          function finish() {
+            cover.classList.remove("is-ready", "is-typing", "is-typed", "is-leaving");
+            cover.getAnimations().forEach((animation) => animation.cancel());
+            for (const { source, target, animation } of transfers) {
+              animation.cancel();
+              target.classList.remove("is-intro-moving");
+              source.classList.remove("is-transferred");
+            }
+            transfers.length = 0;
+          }
+
+          function skip(event) {
+            if (event.type === "keydown" && (event.metaKey || event.ctrlKey || event.altKey)) return;
+            if (skipped || revealed) return;
+            skipped = true;
+            for (const id of timers) clearTimeout(id);
+            timers.clear();
+            wake?.();
+            // If typing hasn't started yet, go straight to the reveal.
+            if (!cover.classList.contains("is-typing")) {
+              typed.textContent = name.textContent;
+              reveal();
+            }
+          }
+
+          const skipEvents = ["pointerdown", "keydown", "wheel", "touchstart"];
+          for (const type of skipEvents) addEventListener(type, skip, { passive: true });
+          function removeSkipListeners() {
+            for (const type of skipEvents) removeEventListener(type, skip, { passive: true });
+          }
+
+          function mulberry(seed) {
+            return () => {
+              seed = (seed + 0x6d2b79f5) | 0;
+              let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+              t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+              return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+          }
+
+          addEventListener("pageshow", (event) => {
+            if (!event.persisted) return;
+            revealed = true;
+            finish();
+            root.classList.remove("is-intro", "is-entering", "is-settling");
+            themeColor.content = "#f3f3f0";
+          });
+
+          function settle() {
+            root.classList.add("is-settling");
+            root.classList.remove("is-intro", "is-entering");
+            setTimeout(() => root.classList.remove("is-settling"), settleTime);
+          }
+        })();
+      </script>
+      <header class="band masthead">
+        <div class="main-col">
+          <p class="masthead-greeting"><span aria-hidden="true">👋</span> Hi, I’m</p>
+          <h1>Mohamed Kamran</h1>
+        </div>
+        <nav class="margin-col top-links" aria-label="Links"><!-- writing-nav:start -->
+          <a href="writing/">Writing</a>
+          <!-- writing-nav:end -->
+          <a href="https://x.com/kamranthecaesar">X <span aria-hidden="true">&#8599;</span></a>
+          <a href="https://www.linkedin.com/in/mohamedkamran/">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+          <a href="https://quadropic.com">Quadropic <span aria-hidden="true">&#8599;</span></a>
+        </nav>
+      </header>
+
+      <section class="band essay intro" aria-label="Introduction">
+        <div class="main-col">
+          <p>
+            I’m <span class="key">building <a href="https://quadropic.com">Quadropic</a></span>, the AI that learns.
+          </p>
+          <p>
+            I work across deep learning, computer science, mathematics and UI/UX. I’m self-taught in all four, and
+            still teaching myself as I go. I’m also drawn to physics and biology, though there I’m still very much an amateur.
+          </p>
+          <p>
+            Along the way I’ve worked with many people and organizations, often as a volunteer.
+            At AITL, the first TL lab funded by MBF in Karnataka, I was <span class="key">Student CTO</span>.
+            With Volkswagen, FH Dortmund and NIE, I worked on a university project that
+            <span class="key">detects potholes and steers cars around them</span>.
+          </p>
+          <p>
+            At Orchestrator Inc., I’m a <span class="key">core contributor</span> to open source.
+          </p>
+        </div>
+      </section>
+
+      <section id="philosophy" class="content-section" aria-labelledby="philosophy-heading">
+        <div class="band section-head">
+          <div class="main-col">
+            <h2 id="philosophy-heading" class="section-title">Philosophy</h2>
+          </div>
+        </div>
+        <div class="band essay">
+          <div class="main-col">
+            <p class="thesis-line">
+              Attention gave machines language. <em>Action is still waiting for its foundation.</em>
+            </p>
+            <p>
+              I build AI that <span class="key">stops doing the same thing twice</span>. Today’s agents reason through a task
+              they have completed a thousand times as if encountering it for the first time. I believe
+              that is the wrong shape for intelligence.
+            </p>
+            <p>
+              Systems should recognize the actions they keep repeating, fold them into <span class="key">reusable units</span>,
+              and fold those units into larger ones—until a single step carries what once took
+              hundreds.
+            </p>
+            <p class="quiet-prose">
+              No curriculum. Just exposure, repetition, and the steady accumulation of knowing what
+              to do—the way a curious kid grows up.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- writing:start -->
+      <section id="writing" class="content-section" aria-labelledby="writing-heading">
+        <div class="band section-head">
+          <div class="main-col">
+            <h2 id="writing-heading" class="section-title">Writing</h2>
+          </div>
+        </div>
+        <div class="band">
+          <div class="main-col">
+            <ul class="stamps">
+              <li style="--tilt: -3.2deg">
+                <a class="stamp-link" href="writing/ilm/">
+                  <span class="stamp">
+                    <span class="stamp-paper"><img src="writing/media/ilm-start/stamp-sunrise.jpg" alt="" loading="lazy" decoding="async"></span>
+                  </span>
+                  <span class="stamp-caption">
+                    <span class="stamp-head">
+                      <span class="stamp-title">Why ilm will change the token economics, and how I made it</span>
+                      <span class="stamp-meta"><span class="stamp-pin" role="img" aria-label="Pinned" title="Pinned"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg></span><time class="post-date" datetime="2026-11-24">24 Nov</time></span>
+                    </span>
+                  </span>
+                </a>
+              </li>
+              <li style="--tilt: 2.4deg">
+                <a class="stamp-link" href="writing/meet-syntheo/">
+                  <span class="stamp">
+                    <span class="stamp-paper"><img src="writing/media/meet-syntheo/stamp-meadow.jpg" alt="" loading="lazy" decoding="async"></span>
+                  </span>
+                  <span class="stamp-caption">
+                    <span class="stamp-head">
+                      <span class="stamp-title">Meet Syntheo, the workspace for AI agents</span>
+                      <span class="stamp-meta"><time class="post-date" datetime="2026-09-27">27 Sept</time></span>
+                    </span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+            <p class="post-more"><a href="writing/">Find more writing <span aria-hidden="true">&rarr;</span></a></p>
+          </div>
+        </div>
+      </section>
+      <!-- writing:end -->
+
+      <footer id="contact" class="content-section" aria-labelledby="contact-heading">
+        <div class="band section-head">
+          <div class="main-col">
+            <h2 id="contact-heading" class="section-title">Get in touch</h2>
+          </div>
+        </div>
+        <div class="band colophon-body">
+          <div class="main-col">
+            <p class="note-invite">Questions, ideas, or collaborations—my DMs are open.</p>
+            <ul class="directory">
+              <li>
+                <a href="https://x.com/kamranthecaesar">
+                  <span class="dir-name">X</span>
+                  <span class="dir-handle">@kamranthecaesar</span>
+                  <span class="arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/in/mohamedkamran/">
+                  <span class="dir-name">LinkedIn</span>
+                  <span class="dir-handle">/in/mohamedkamran</span>
+                  <span class="arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://quadropic.com">
+                  <span class="dir-name">Quadropic</span>
+                  <span class="dir-handle">quadropic.com</span>
+                  <span class="arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="margin-col imprint">
+            <p>&copy; 2026 Mohamed Kamran</p>
+            <p>mohamedkamran.com</p>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <script src="scratchpad/ink.js" defer></script>
+    <script src="scratchpad/drawings.js" defer></script>
+    <script src="scratchpad/layout.js" defer></script>
+    <script src="scratchpad.js" defer></script>
+    <script src="highlight.js" defer></script>
+  </body>
+</html>

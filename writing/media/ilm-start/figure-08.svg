@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 262" role="img" aria-label="Left: a cube with 255 cells along each of three axes; one action is one cell. Right: the address table with three small integers per action, and three score lists of length 255 whose chosen entries are multiplied." width="680" height="262"><style>svg{--ink:#121211;--text:#2c2c29;--bg:#f3f3f0;--surface:#ebebe7;--soft:#6c6c67;--muted:#6c6c67;--faint:#92928c;--line:#c4c4be;--line-strong:#c4c4be;--accent:#143aa2;--accent-c:#143aa2;--accent-bg:#e2e7f2;--good:#2e7a52;--good-bg:#e3eee6;--bad:#a23314;--bad-bg:#f3e3dc;--s-base:#c4622f;--s-ilm:#143aa2;--sans:Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;overflow:visible}text{font-family:Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif}svg{width:100%;height:auto;display:block;overflow:visible}svg text{font-family:var(--sans);fill:var(--ink);letter-spacing:-.005em;font-size:13px}svg .soft{fill:var(--soft)}.box{fill:var(--bg);stroke:var(--line);stroke-width:1.2px}.hi{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5px}.ok{fill:var(--good-bg);stroke:var(--good);stroke-width:1.5px}.no{fill:var(--bad-bg);stroke:var(--bad);stroke-width:1.5px}.wire{stroke:var(--line);stroke-width:1.2px;fill:none}.wire-hi{stroke:var(--accent);stroke-width:2px;fill:none}.dash{stroke-dasharray:5 4}.arr{stroke:var(--soft);stroke-width:1.2px;fill:none;marker-end:url(#ah)}.arr-hi{stroke:var(--accent);stroke-width:1.6px;fill:none;marker-end:url(#ah-hi)}.dot{fill:var(--accent)}.ring{fill:none;stroke:var(--soft);stroke-width:1.2px}.ring-hi{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.6px}.curve{stroke:var(--accent);stroke-width:2px;fill:none}.axis{stroke:var(--soft);stroke-width:1.2px;fill:none}.tri{fill:var(--bad-bg);stroke:var(--bad);stroke-width:1.2px}.tri-ok{fill:var(--good-bg);stroke:var(--good);stroke-width:1.2px}.arc{fill:none;stroke-width:1.6px;stroke-dasharray:5 4}.arc.bad{stroke:var(--bad)}.arc.okk{stroke:var(--good)}.arc.far{stroke:var(--soft)}.arc.pick{stroke:var(--accent);stroke-width:2.4px;stroke-dasharray:none}svg.viz .ax{fill:var(--soft);font-size:12px}svg.viz .grid{stroke:var(--line);stroke-width:1px;stroke-dasharray:2 4}svg.viz .base{stroke:var(--soft);stroke-width:1px}svg.viz .l-base{stroke:var(--s-base);stroke-width:2px;fill:none}svg.viz .d-base{fill:var(--s-base);stroke:var(--bg);stroke-width:2px}svg.viz .l-ilm{stroke:var(--s-ilm);stroke-width:2px;fill:none}svg.viz .d-ilm{fill:var(--s-ilm);stroke:var(--bg);stroke-width:2px}svg.viz .end{fill:var(--ink);font-size:13px;font-weight:600}svg.viz .hit{fill:#0000;cursor:help;text-decoration:none}svg.viz .hit:hover,svg.viz .hit:focus,svg.viz .hit.on{fill:var(--ink);fill-opacity:.05;outline:none}</style>
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--soft)"/></marker>
+      <marker id="ah-hi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--accent)"/></marker>
+    </defs>
+  
+<path class="wire dash" d="M110 20 L110 180 L270 180 M110 180 L40 220"/>
+<path class="axis" d="M40 60 L200 60 L200 220 L40 220 Z M40 60 L110 20 L270 20 L200 60 M270 20 L270 180 L200 220"/>
+<path class="wire-hi dash" d="M171 112 L171 200 L136 220 M171 200 L75 200 M171 112 L75 112 L40 132"/>
+<circle class="dot" cx="171" cy="112" r="6"/>
+<circle class="dot" cx="136" cy="220" r="3"/><circle class="dot" cx="40" cy="132" r="3"/><circle class="dot" cx="75" cy="200" r="3"/>
+<text x="182" y="108" style="font-weight:700">one bucket</text><text x="182" y="124" class="soft">(17, 203, 5)</text>
+<text x="120" y="240" text-anchor="middle" class="soft">digit 1 · 255</text>
+<text x="26" y="140" text-anchor="middle" class="soft" transform="rotate(-90 26 140)">digit 2 · 255</text>
+<text x="246" y="216" class="soft">digit 3 · 255</text>
+<text x="155" y="258" text-anchor="middle" class="soft">255³ = 16.5 million cells</text>
+<text x="330" y="22" style="font-weight:700">A, the address table</text>
+<rect class="hi" x="330" y="32" width="36" height="22"/><rect class="hi" x="366" y="32" width="36" height="22"/><rect class="hi" x="402" y="32" width="36" height="22"/>
+<rect class="box" x="330" y="54" width="36" height="22"/><rect class="box" x="366" y="54" width="36" height="22"/><rect class="box" x="402" y="54" width="36" height="22"/>
+<rect class="box" x="330" y="76" width="36" height="22"/><rect class="box" x="366" y="76" width="36" height="22"/><rect class="box" x="402" y="76" width="36" height="22"/>
+<text x="348" y="48" text-anchor="middle">17</text><text x="384" y="48" text-anchor="middle">203</text><text x="420" y="48" text-anchor="middle">5</text>
+<text x="348" y="70" text-anchor="middle">17</text><text x="384" y="70" text-anchor="middle">203</text><text x="420" y="70" text-anchor="middle">6</text>
+<text x="348" y="92" text-anchor="middle">88</text><text x="384" y="92" text-anchor="middle">12</text><text x="420" y="92" text-anchor="middle">140</text>
+<text x="384" y="112" text-anchor="middle" class="soft">… N rows</text>
+<text x="452" y="48" class="soft">3 bytes per address</text>
+<text x="452" y="70" class="soft">similar actions share the start</text>
+<text x="452" y="92" class="soft">tiny, even for huge libraries</text>
+<text x="330" y="138" style="font-weight:700">The pick, three lists of 255 scores</text>
+<path class="axis" d="M330 205 L428 205 M445 205 L543 205 M560 205 L658 205"/>
+<rect class="box" x="335" y="197" width="7" height="8"/><rect class="box" x="345" y="191" width="7" height="14"/><rect class="box" x="355" y="199" width="7" height="6"/><rect class="hi" x="365" y="161" width="7" height="44"/><rect class="box" x="375" y="195" width="7" height="10"/><rect class="box" x="385" y="200" width="7" height="5"/><rect class="box" x="395" y="193" width="7" height="12"/><rect class="box" x="405" y="198" width="7" height="7"/><rect class="box" x="415" y="196" width="7" height="9"/>
+<rect class="box" x="450" y="199" width="7" height="6"/><rect class="box" x="460" y="196" width="7" height="9"/><rect class="hi" x="470" y="165" width="7" height="40"/><rect class="box" x="480" y="193" width="7" height="12"/><rect class="box" x="490" y="200" width="7" height="5"/><rect class="box" x="500" y="197" width="7" height="8"/><rect class="box" x="510" y="190" width="7" height="15"/><rect class="box" x="520" y="198" width="7" height="7"/><rect class="box" x="530" y="201" width="7" height="4"/>
+<rect class="box" x="565" y="195" width="7" height="10"/><rect class="box" x="575" y="200" width="7" height="5"/><rect class="box" x="585" y="198" width="7" height="7"/><rect class="box" x="595" y="196" width="7" height="9"/><rect class="box" x="605" y="199" width="7" height="6"/><rect class="box" x="615" y="192" width="7" height="13"/><rect class="hi" x="625" y="159" width="7" height="46"/><rect class="box" x="635" y="197" width="7" height="8"/><rect class="box" x="645" y="200" width="7" height="5"/>
+<text x="436" y="188" text-anchor="middle">×</text><text x="551" y="188" text-anchor="middle">×</text>
+<text x="379" y="222" text-anchor="middle" class="soft">digit 1</text>
+<text x="494" y="222" text-anchor="middle" class="soft">digit 2, given 1</text>
+<text x="609" y="222" text-anchor="middle" class="soft">digit 3, given 1, 2</text>
+<text x="330" y="250" class="soft">chance of an action = its three bars multiplied</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 235" role="img" aria-label="Six trial jumps over a gap from the same take-off point. The two weakest fall into the gap, three land on the far side, and the strongest lands far beyond. The middle landing is picked." width="680" height="235"><style>svg{--ink:#121211;--text:#2c2c29;--bg:#f3f3f0;--surface:#ebebe7;--soft:#6c6c67;--muted:#6c6c67;--faint:#92928c;--line:#c4c4be;--line-strong:#c4c4be;--accent:#143aa2;--accent-c:#143aa2;--accent-bg:#e2e7f2;--good:#2e7a52;--good-bg:#e3eee6;--bad:#a23314;--bad-bg:#f3e3dc;--s-base:#c4622f;--s-ilm:#143aa2;--sans:Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;overflow:visible}text{font-family:Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif}svg{width:100%;height:auto;display:block;overflow:visible}svg text{font-family:var(--sans);fill:var(--ink);letter-spacing:-.005em;font-size:13px}svg .soft{fill:var(--soft)}.box{fill:var(--bg);stroke:var(--line);stroke-width:1.2px}.hi{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5px}.ok{fill:var(--good-bg);stroke:var(--good);stroke-width:1.5px}.no{fill:var(--bad-bg);stroke:var(--bad);stroke-width:1.5px}.wire{stroke:var(--line);stroke-width:1.2px;fill:none}.wire-hi{stroke:var(--accent);stroke-width:2px;fill:none}.dash{stroke-dasharray:5 4}.arr{stroke:var(--soft);stroke-width:1.2px;fill:none;marker-end:url(#ah)}.arr-hi{stroke:var(--accent);stroke-width:1.6px;fill:none;marker-end:url(#ah-hi)}.dot{fill:var(--accent)}.ring{fill:none;stroke:var(--soft);stroke-width:1.2px}.ring-hi{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.6px}.curve{stroke:var(--accent);stroke-width:2px;fill:none}.axis{stroke:var(--soft);stroke-width:1.2px;fill:none}.tri{fill:var(--bad-bg);stroke:var(--bad);stroke-width:1.2px}.tri-ok{fill:var(--good-bg);stroke:var(--good);stroke-width:1.2px}.arc{fill:none;stroke-width:1.6px;stroke-dasharray:5 4}.arc.bad{stroke:var(--bad)}.arc.okk{stroke:var(--good)}.arc.far{stroke:var(--soft)}.arc.pick{stroke:var(--accent);stroke-width:2.4px;stroke-dasharray:none}svg.viz .ax{fill:var(--soft);font-size:12px}svg.viz .grid{stroke:var(--line);stroke-width:1px;stroke-dasharray:2 4}svg.viz .base{stroke:var(--soft);stroke-width:1px}svg.viz .l-base{stroke:var(--s-base);stroke-width:2px;fill:none}svg.viz .d-base{fill:var(--s-base);stroke:var(--bg);stroke-width:2px}svg.viz .l-ilm{stroke:var(--s-ilm);stroke-width:2px;fill:none}svg.viz .d-ilm{fill:var(--s-ilm);stroke:var(--bg);stroke-width:2px}svg.viz .end{fill:var(--ink);font-size:13px;font-weight:600}svg.viz .hit{fill:#0000;cursor:help;text-decoration:none}svg.viz .hit:hover,svg.viz .hit:focus,svg.viz .hit.on{fill:var(--ink);fill-opacity:.05;outline:none}</style>
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--soft)"/></marker>
+      <marker id="ah-hi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--accent)"/></marker>
+    </defs>
+  
+<rect class="box" x="20" y="170" width="240" height="14" rx="2"/>
+<rect x="260" y="170" width="140" height="52" style="fill:var(--line)"/>
+<rect class="box" x="400" y="170" width="260" height="14" rx="2"/>
+<text x="393" y="213" text-anchor="end" class="soft">gap</text>
+<circle cx="238" cy="139" r="6" class="box" style="stroke:var(--ink)"/>
+<path d="M238 145 L238 160 M238 160 L232 170 M238 160 L244 170 M238 150 L230 156 M238 150 L246 145" style="stroke:var(--ink);stroke-width:2;fill:none"/>
+<path class="arc bad" d="M250 168 Q278 128 298 214"/>
+<path class="arc bad" d="M250 168 Q296 98 346 214"/>
+<path class="arc okk" d="M250 168 Q330 70 424 168"/>
+<path class="arc pick" d="M250 168 Q350 50 462 168"/>
+<path class="arc okk" d="M250 168 Q372 34 506 168"/>
+<path class="arc far" d="M250 168 Q398 18 566 168"/>
+<text x="292" y="232" text-anchor="middle" style="fill:var(--bad);font-size:12px">0.3 ✗</text>
+<text x="350" y="232" text-anchor="middle" style="fill:var(--bad);font-size:12px">0.4 ✗</text>
+<text x="424" y="200" text-anchor="middle" class="soft" style="font-size:12px">0.5</text>
+<text x="466" y="200" text-anchor="middle" style="fill:var(--accent);font-weight:700;font-size:12px">0.6 ✓</text>
+<text x="508" y="200" text-anchor="middle" class="soft" style="font-size:12px">0.7</text>
+<text x="566" y="200" text-anchor="middle" class="soft" style="font-size:12px">0.8</text>
+<text x="466" y="216" text-anchor="middle" style="fill:var(--accent);font-size:12px">picked</text>
+<text x="566" y="216" text-anchor="middle" class="soft" style="font-size:12px">too far</text>
+<text x="30" y="40" class="soft">six pushes, tried on copies of the world</text>
+<text x="30" y="58" class="soft">before anything really moves</text>
+</svg>

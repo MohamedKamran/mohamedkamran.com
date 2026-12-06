@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Writing — Mohamed Kamran</title>
+    <link>https://mohamedkamran.com/writing/</link>
+    <description>Essays and notes by Mohamed Kamran on AI that learns from experience.</description>
+    <language>en</language>
+    <atom:link href="https://mohamedkamran.com/writing/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Why ilm will change the token economics, and how I made it</title>
+      <link>https://mohamedkamran.com/writing/ilm/</link>
+      <guid>https://mohamedkamran.com/writing/ilm/</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+      <description>ilm turns the work an agent finishes into checked, reusable actions, then folds those actions into answers for jobs it has never seen.</description>
+      <content:encoded><![CDATA[<div class="band essay">
+  <div class="main-col">
+    <p>ilm, short for <strong>iterative learning model</strong>, is a runtime I built that makes AI agents cheaper the more they work. When it meets a new kind of job, a large model writes a short script for it. ilm checks the script and saves it as an action. Every later job of that kind is a replay, with no large model involved.</p>
+    <p>I show the idea on file tasks, a self-driving car and a parkour robot. Then I describe the composer: how ilm answers new jobs using actions it already has, with addresses, learned contracts, an effect model, practice runs and compression.</p>
+  </div>
+</div>
+<div class="band section-head post-section">
+  <div class="main-col"><h2 id="learn-once-then-replay" class="section-title">Learn once, then replay</h2></div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p>Most agents solve every task from scratch, even if they solved the same kind of task a minute ago. ilm works differently. When a new kind of job arrives, a large model writes a general, typed program for it. I call this an <strong>action<a class="fn-ref" href="https://mohamedkamran.com/writing/ilm/#note-1" id="ref-1" aria-label="Note 1">1</a></strong>. ilm checks it and saves it. When a similar job arrives later, <span class="key">ilm replays the saved action</span> and does not ask the model again.</p>
+  </div>
+  <aside class="margin-col sidenote"><p id="note-1"><a class="note-num" href="https://mohamedkamran.com/writing/ilm/#ref-1" aria-label="Back to note 1 in text">1</a> <strong>action</strong>: A saved, typed program for one kind of job. Its inputs (file, column, output) change from job to job, so one action covers all of them.</p></aside>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p>In ilm, <span class="key">a script and an action are the same thing</span>. What the large model writes to solve a job is a short script. Once the script has run and passed its checks, ilm saves it with its fixed values turned into parameters. From then on it is an action ilm can call.</p>
+    <figure><img src="https://mohamedkamran.com/writing/media/ilm-start/figure-01.svg" alt="A new job leads to a question: done this kind before? Yes leads to replaying the saved action. Partly leads to building it from old parts, the new composer. No leads to the big AI writing a new action. All three lead to running it safely, checking the result and saving it." loading="lazy" decoding="async"><figcaption><strong>Figure 1.</strong> What happens to each job.</figcaption></figure>
+    <p>Four parts make this safe and cheap:</p>
+  </div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <ul><li><strong>Typed actions.</strong> An action like “sum a column per group and save it as JSON” takes the file, the column and the output path as inputs. One action covers every job of its kind.</li><li><strong>A decision model<a class="fn-ref" href="https://mohamedkamran.com/writing/ilm/#note-2" id="ref-2" aria-label="Note 2">2</a>.</strong> A small, cheap model (Jev) makes the judgement calls. It picks the action that fits, fills in its inputs from the job’s wording and reviews the result.</li><li><strong>A gate and a sandbox.</strong> New code is checked statically<a class="fn-ref" href="https://mohamedkamran.com/writing/ilm/#note-3" id="ref-3" aria-label="Note 3">3</a> before it runs. Every run happens in an isolated process<a class="fn-ref" href="https://mohamedkamran.com/writing/ilm/#note-4" id="ref-4" aria-label="Note 4">4</a> with time and memory limits.</li><li><strong>A journal.</strong> Every call goes into an append-only log<a class="fn-ref" href="https://mohamedkamran.com/writing/ilm/#note-5" id="ref-5" aria-label="Note 5">5</a>. From good runs, ilm learns what each action’s output normally looks like, so it notices when a replay drifts<a class="fn-ref" href="https://mohamedkamran.com/writing/ilm/#note-6" id="ref-6" aria-label="Note 6">6</a>.</li></ul>
+  </div>
+  <aside class="margin-col sidenote"><p id="note-2"><a class="note-num" href="https://mohamedkamran.com/writing/ilm/#ref-2" aria-label="Back to note 2 in text">2</a> <strong>decision model</strong>: A small, cheap AI model for quick judgement calls: which action fits, what its inputs are, and whether the result looks right.</p><p id="note-3"><a class="note-num" href="https://mohamedkamran.com/writing/ilm/#ref-3" aria-label="Back to note 3 in text">3</a> <strong>checked statically</strong>: Read and checked as code before it runs, for example for forbidden calls or wrong types.</p><p id="note-4"><a class="note-num" href="https://mohamedkamran.com/writing/ilm/#ref-4" aria-label="Back to note 4 in text">4</a> <strong>isolated process</strong>: A sandbox. It is a separate process that cannot touch the real files, and it is stopped if it runs too long or uses too much memory.</p><p id="note-5"><a class="note-num" href="https://mohamedkamran.com/writing/ilm/#ref-5" aria-label="Back to note 5 in text">5</a> <strong>append-only log</strong>: A record that is only added to and never edited, so the full history can be trusted and replayed.</p><p id="note-6"><a class="note-num" href="https://mohamedkamran.com/writing/ilm/#ref-6" aria-label="Back to note 6 in text">6</a> <strong>drifts</strong>: When an action’s output stops looking like its usual output. This means the data or the world has changed.</p></aside>
+</div>
+<div class="band section-head post-section">
+  <div class="main-col"><h2 id="control-tasks-driving-and-parkour" class="section-title">Control tasks: driving and parkour</h2></div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p>Actions are not only for file and data work. Anything with a programmatic interface can be driven by them. I use two simulated control tasks in ilm Studio. In both, low-level control (steering and speed, or joint motion) is plain code. The actions encode manoeuvres, and the decision model picks between them at run time. When no action matches a situation, the run pauses at a safe point and <span class="key">the large model writes one</span>. After that, the situation is <span class="key">handled without it</span>.</p>
+    <figure><video src="https://quadropic.com/blog/ilm-start/self-driving.mp4" aria-label="A blue car drives through a town course in ilm Studio, slowing for a school zone while an ilm action sets its speed." autoplay muted loop playsinline preload="metadata"></video><figcaption><strong>Driving.</strong> A car on a city route. Learned actions handle stop signs, school zones, potholes, emergency vehicles and red lights.</figcaption></figure>
+    <figure><video src="https://quadropic.com/blog/ilm-start/robot-parkour.mp4" aria-label="A humanoid robot crosses a parkour course in ilm Studio, jumping through a window and over walls using learned moves." autoplay muted loop playsinline preload="metadata"></video><figcaption><strong>Parkour.</strong> A simulated humanoid. Each move, such as ducking, vaulting or climbing, is learned once and reused on new courses.</figcaption></figure>
+    <p>Clips from the <a href="https://www.youtube.com/watch?v=ZIDut_l0uV8" rel="noopener">ilm demo video</a>.</p>
+    <p>I ran the same course, Course 7 with eight obstacles, two ways and counted the tokens for each obstacle. <strong>Without ilm</strong>, the agent (Claude Opus 5.5) used the same parkour tools and worked out every obstacle itself. <strong>With ilm</strong>, the moves it had <span class="key">already learned</span> ran with no large model. Both runs cleared all eight obstacles without a fall.</p>
+    <figure><img src="https://mohamedkamran.com/writing/media/ilm-start/figure-02.svg" alt="Line chart of cumulative tokens over an 8-obstacle parkour course. Without ilm the total reaches 551k; with ilm it reaches 12.6k." loading="lazy" decoding="async"><figcaption><strong>Figure 2.</strong> Running total of tokens across the same course. Without ilm, this counts every token the large model processed, including context it read again. With ilm, the only tokens are the decision model’s one pick per obstacle. The moves were taught once beforehand, and that teaching is not counted here.</figcaption></figure>
+    <p>Across the eight obstacles, that is <strong>551k tokens and $0.46</strong> without ilm, and <span class="key">12.6k tokens and under a tenth of a cent</span> with ilm. Without ilm, the cost also depends on the obstacle: the moving platform and the climb took five calls each. With ilm, <span class="key">every obstacle costs the same single pick</span>.</p>
+  </div>
+</div>
+<div class="band section-head post-section">
+  <div class="main-col"><h2 id="a-worked-example-how-the-robot-learned-to-jump" class="section-title">A worked example: how the robot learned to jump</h2></div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p>To teach the jump, the large model writes one short script. It runs up to the gap, tries every push strength from 0.3 to 0.8 on copies of the world, lets the decision model pick one that lands safely, then does it for real and checks the robot is on its feet.</p>
+    <figure><img src="https://mohamedkamran.com/writing/media/ilm-start/figure-03.svg" alt="Six trial jumps over a gap from the same take-off point. The two weakest fall into the gap, three land on the far side, and the strongest lands far beyond. The middle landing is picked." loading="lazy" decoding="async"><figcaption><strong>Figure 3.</strong> Six pushes tried on copies of the world (illustrative). Pushes that fall in are dropped, and the decision model picks from the rest.</figcaption></figure>
+    <p>Once the script works, it is saved as the action <code>parkour.jump</code>, with its numbers turned into parameters so it fits any gap. From then on, <span class="key">every gap is a replay with no large model</span>.</p>
+    <pre><code class="language-python">@action
+def jump(speed_mps: float = 4.5, angle_deg: float = 30.0,
+         strengths: list = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8]) -&gt; dict:
+    &quot;&quot;&quot;Use when a gap is next.&quot;&quot;&quot;
+    gap = tools.parkour.next_obstacles(count=1)[&quot;obstacles&quot;][0]
+    tries = tools.parkour.preview(variants=[steps(s) for s in strengths])
+    # keep only the pushes that land
+    landed = {s: t for s, t in zip(strengths, tries) if t[&quot;ok&quot;]}
+    if not landed:                     # nothing works: stop safely and ask
+        ilm.escalate(&quot;no push clears this gap&quot;, gap=gap)
+    question = &quot;Which push lands past the gap with a comfortable margin?&quot;
+    s = ilm.decision.pick(question, options=landed, gap=gap, frame=camera())
+    out = tools.parkour.do(steps=steps(s))
+    ilm.ensure(out[&quot;ok&quot;] and not out[&quot;fallen&quot;], &quot;landed past the gap on its feet&quot;)</code></pre>
+    <p><strong>Listing 1.</strong> The saved action <code>parkour.jump</code>, simplified to be easy to read. A real action is often longer, with more checks, options, retries and hand-offs. It has the same shape: look, try, pick, do, check.</p>
+  </div>
+</div>
+<div class="band section-head post-section">
+  <div class="main-col"><h2 id="composing-new-answers-from-old-pieces" class="section-title">Composing new answers from old pieces</h2></div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p>Replay only helps when the same <em>kind</em> of job comes back. A job like “filter this file, then keep the top 10 rows” is new as a whole, even if ilm already has a filter action and a top-N action. Today, that job goes back to the large model. The goal is for ilm to <span class="key">build the answer from the parts it has</span>.</p>
+  </div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p>Two facts make this possible. Both come from actions being plain, deterministic<a class="fn-ref" href="https://mohamedkamran.com/writing/ilm/#note-7" id="ref-7" aria-label="Note 7">7</a> code: an action <em>a</em> with inputs <em>θ</em> maps a state <em>s</em> to exactly one next state.</p>
+  </div>
+  <aside class="margin-col sidenote"><p id="note-7"><a class="note-num" href="https://mohamedkamran.com/writing/ilm/#ref-7" aria-label="Back to note 7 in text">7</a> <strong>deterministic</strong>: Always gives the same output for the same input, with no randomness.</p></aside>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p class="eq" role="math"><em>T</em>(<em>s</em>, <em>a</em>, <em>θ</em>) = <em>s</em>′</p>
+    <p><strong>Checking is exact.</strong> Any candidate plan can be run on a scratch copy of the folder in about a tenth of a second per step, so no guess has to be trusted. The planner only has to <em>rank</em> candidates well. It does not have to be right the first time.</p>
+    <p><strong>Training data is free.</strong> Every run (<em>s</em>, <em>a</em>, <em>s</em>′) is a true example, and none of them need labelling.</p>
+    <p>The hard part is search. With <em>N</em> actions and plans of length <em>k</em>, there are <em>N</em><sup><em>k</em></sup> possible plans. With 10<sup>6</sup> actions and four steps, that is 10<sup>24</sup>. Three numbers drive the cost: the cost of one pick, the number of choices per step, and the plan length. The composer has one idea for each.</p>
+    <figure><img src="https://mohamedkamran.com/writing/media/ilm-start/figure-04.svg" alt="A large wide and deep search triangle next to a small narrow and shallow one." loading="lazy" decoding="async"><figcaption><strong>Figure 4.</strong> Search as a triangle. Width is the number of choices per step, and height is the plan length. The design shrinks both and makes each single choice cheap. Not to scale.</figcaption></figure>
+    <figure><img src="https://mohamedkamran.com/writing/media/ilm-start/figure-05.svg" alt="Pipeline: task and state, address tree, contracts, effect model, sandbox run, then a verified plan. Verified plans feed back as training data and new actions." loading="lazy" decoding="async"><figcaption><strong>Figure 5.</strong> The composer at a glance. Each blue stage cuts the number of candidates. The green stage proves the survivors by running them. Everything it proves feeds back as training data and new actions.</figcaption></figure>
+    <h3 id="addresses-a-pick-that-doesnt-grow-with-the-library">Addresses: a pick that doesn’t grow with the library</h3>
+    <p>Comparing a task with every action one by one is slow when there are many actions. Instead, every action gets a three-digit address, with each digit from 0 to 254, like a floor, aisle and shelf. That gives 255<sup>3</sup>, about 16 million slots.</p>
+    <figure><img src="https://mohamedkamran.com/writing/media/ilm-start/figure-06.svg" alt="A tree with three levels. Three picks lead from the top to one action." loading="lazy" decoding="async"><figcaption><strong>Figure 6.</strong> Three small picks lead from the top of the tree to one action.</figcaption></figure>
+  </div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p>The digits come from the action’s embedding<a class="fn-ref" href="https://mohamedkamran.com/writing/ilm/#note-8" id="ref-8" aria-label="Note 8">8</a> through <strong>residual quantization<a class="fn-ref" href="https://mohamedkamran.com/writing/ilm/#note-9" id="ref-9" aria-label="Note 9">9</a></strong>. The first digit is the nearest of 255 coarse centres. The second is the nearest centre to what is left over, and so on.</p>
+  </div>
+  <aside class="margin-col sidenote"><p id="note-8"><a class="note-num" href="https://mohamedkamran.com/writing/ilm/#ref-8" aria-label="Back to note 8 in text">8</a> <strong>embedding</strong>: A list of numbers that captures what something means, so similar things get similar numbers.</p><p id="note-9"><a class="note-num" href="https://mohamedkamran.com/writing/ilm/#ref-9" aria-label="Back to note 9 in text">9</a> <strong>residual quantization</strong>: Describe a vector by its nearest centre, then describe the leftover the same way, and repeat. A few small numbers end up naming it.</p></aside>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <figure><img src="https://mohamedkamran.com/writing/media/ilm-start/figure-07.svg" alt="An action's embedding is assigned to the nearest large centre, then the leftover is assigned to the nearest small centre." loading="lazy" decoding="async"><figcaption><strong>Figure 7.</strong> Each digit names the centre closest to what the earlier digits left unexplained.</figcaption></figure>
+    <p>The library becomes a 255 × 255 × 255 cube of small buckets, stored as three bytes per action. A pick is three choices of 255:</p>
+    <p class="eq" role="math"><em>p</em>(<em>a</em> | <em>s</em>, <em>g</em>) = <em>p</em>(<em>c</em><sub>1</sub> | <em>s</em>, <em>g</em>) · <em>p</em>(<em>c</em><sub>2</sub> | <em>c</em><sub>1</sub>, <em>s</em>, <em>g</em>) · <em>p</em>(<em>c</em><sub>3</sub> | <em>c</em><sub>1</sub>, <em>c</em><sub>2</sub>, <em>s</em>, <em>g</em>)</p>
+    <figure><img src="https://mohamedkamran.com/writing/media/ilm-start/figure-08.svg" alt="Left: a cube with 255 cells along each of three axes; one action is one cell. Right: the address table with three small integers per action, and three score lists of length 255 whose chosen entries are multiplied." loading="lazy" decoding="async"><figcaption><strong>Figure 8.</strong> The library as a cube (left), stored as a table of three small integers per action (top right), and picked with three lists of 255 scores (bottom right).</figcaption></figure>
+    <p>That is <span class="key">765 scores per pick at any library size</span>. A new action gets an address without retraining.</p>
+    <p><strong>Toy example.</strong> With 2-number embeddings and 3 centres per level, an action at (3.6, 1.2) is nearest to the centre (4, 0), so its first digit is 1. Repeating this on the leftover gives the address (1, 2, 0), which rebuilds to (3.5, 1.0).</p>
+    <figure><img src="https://mohamedkamran.com/writing/media/ilm-start/figure-09.svg" alt="A 2D plot with three centres at (0,4), (4,0) and (-4,0), and the action at (3.6, 1.2). The centre at (4,0) is nearest." loading="lazy" decoding="async"><figcaption><strong>Figure 9.</strong> Digit 1 of the toy example: the nearest centre wins.</figcaption></figure>
+  </div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p><strong>Robustness.</strong> A wrong turn near the top would lose an action, so there are four safeguards. Each cell is a bucket compared exactly. An action can have up to three addresses (from its text, its behaviour and the tasks it solved). A plain nearest-neighbour scan<a class="fn-ref" href="https://mohamedkamran.com/writing/ilm/#note-10" id="ref-10" aria-label="Note 10">10</a> runs alongside. Only a bucket that is too full gets split.</p>
+  </div>
+  <aside class="margin-col sidenote"><p id="note-10"><a class="note-num" href="https://mohamedkamran.com/writing/ilm/#ref-10" aria-label="Back to note 10 in text">10</a> <strong>nearest-neighbour scan</strong>: Compare the task with every action directly and take the closest ones. It is slower, but it never takes a wrong turn.</p></aside>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p><strong>Adding an action</strong> needs no retraining and changes no other address:</p>
+    <figure><img src="https://mohamedkamran.com/writing/media/ilm-start/figure-10.svg" alt="Flow for adding an action: embed its text, and run it on samples to embed its behaviour. Each vector gets three digits. The action is added to those buckets and to the flat index. If a bucket is over the limit, only that bucket is split." loading="lazy" decoding="async"><figcaption><strong>Figure 10.</strong> Adding an action: embed it, give each vector three digits, and add it to those buckets.</figcaption></figure>
+    <h3 id="contracts-only-pieces-that-fit">Contracts: only pieces that fit</h3>
+    <p>Each action needs something and produces something. ilm learns both from the action’s own runs, for example “reads a CSV file, writes a JSON file”. Two steps can be chained only if what the first produces fits what the second needs:</p>
+    <p class="eq" role="math">post(<em>a</em><sub><em>t</em></sub>) ⇒ pre(<em>a</em><sub><em>t</em>+1</sub>)</p>
+    <figure><img src="https://mohamedkamran.com/writing/media/ilm-start/figure-11.svg" alt="Three actions that fit together, and one pair that does not fit." loading="lazy" decoding="async"><figcaption><strong>Figure 11.</strong> Steps are joined only where the output of one fits the input of the next.</figcaption></figure>
+  </div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p>This makes <span class="key">most wrong plans impossible</span> before any model is asked. It also turns wiring<a class="fn-ref" href="https://mohamedkamran.com/writing/ilm/#note-11" id="ref-11" aria-label="Note 11">11</a> (which output feeds which input) into simple matching. Types are learned on a small ladder (a CSV path is a path, and a path is text). They only get narrower once several runs agree, so one odd run can’t mislead the planner.</p>
+  </div>
+  <aside class="margin-col sidenote"><p id="note-11"><a class="note-num" href="https://mohamedkamran.com/writing/ilm/#ref-11" aria-label="Back to note 11 in text">11</a> <strong>wiring</strong>: Deciding which step’s output goes into which input of the next step.</p></aside>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <h3 id="guess-first-then-check-for-real">Guess first, then check for real</h3>
+  </div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p>Running every candidate is cheap but not free. So a small <strong>effect model<a class="fn-ref" href="https://mohamedkamran.com/writing/ilm/#note-12" id="ref-12" aria-label="Note 12">12</a></strong> learns to predict what an action will do to the current state, in the style of JEPA<a class="fn-ref" href="https://mohamedkamran.com/writing/ilm/#note-13" id="ref-13" aria-label="Note 13">13</a>. It predicts a compact summary of the next state, not every byte of it. The composer imagines about 32 candidates this way, ranks them by how close their predicted result is to the goal, and <span class="key">runs only the best few</span> in the sandbox.</p>
+  </div>
+  <aside class="margin-col sidenote"><p id="note-12"><a class="note-num" href="https://mohamedkamran.com/writing/ilm/#ref-12" aria-label="Back to note 12 in text">12</a> <strong>effect model</strong>: A small model that predicts how an action will change the current state, before it runs.</p><p id="note-13"><a class="note-num" href="https://mohamedkamran.com/writing/ilm/#ref-13" aria-label="Back to note 13 in text">13</a> <strong>JEPA</strong>: Joint-Embedding Predictive Architecture. It predicts a compact summary of what comes next instead of every detail.</p></aside>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <figure><img src="https://mohamedkamran.com/writing/media/ilm-start/figure-12.svg" alt="The state before and after an action are encoded. A predictor guesses the after-vector from the before-vector and the action. A second head guesses the action from both vectors." loading="lazy" decoding="async"><figcaption><strong>Figure 12.</strong> The effect model. Top: guess the after-state from the before-state and the action. Bottom: the real after-state, from running it. A second head has to name the action from the two states, which stops the model from ignoring the action.</figcaption></figure>
+  </div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p>There is a trap. An action usually changes a small part of a large state, so “nothing changes” is almost always a good prediction. A model trained only to predict the next state learns to ignore the action. An <strong>inverse loss<a class="fn-ref" href="https://mohamedkamran.com/writing/ilm/#note-14" id="ref-14" aria-label="Note 14">14</a></strong> prevents this: from the states before and after, a second head has to say which action ran.</p>
+  </div>
+  <aside class="margin-col sidenote"><p id="note-14"><a class="note-num" href="https://mohamedkamran.com/writing/ilm/#ref-14" aria-label="Back to note 14 in text">14</a> <strong>inverse loss</strong>: A training signal that makes the model name which action ran from the before and after states, so it cannot ignore the action.</p></aside>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p class="eq" role="math"><em>L</em> = ‖ <em>P</em>(<em>z</em>, <em>a</em>) − <em>z</em>′ ‖<sup>2</sup>  − <em>α</em> log <em>q</em>(<em>a</em> | <em>z</em>, <em>z</em>′)</p>
+  </div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p>Rollouts<a class="fn-ref" href="https://mohamedkamran.com/writing/ilm/#note-15" id="ref-15" aria-label="Note 15">15</a> are limited to one or two steps. The real state is read again after every step that actually runs, because latent world models<a class="fn-ref" href="https://mohamedkamran.com/writing/ilm/#note-16" id="ref-16" aria-label="Note 16">16</a> are only known to rank actions reliably over short horizons.</p>
+  </div>
+  <aside class="margin-col sidenote"><p id="note-15"><a class="note-num" href="https://mohamedkamran.com/writing/ilm/#ref-15" aria-label="Back to note 15 in text">15</a> <strong>Rollouts</strong>: Chaining predictions several steps ahead without running anything.</p><p id="note-16"><a class="note-num" href="https://mohamedkamran.com/writing/ilm/#ref-16" aria-label="Back to note 16 in text">16</a> <strong>latent world models</strong>: Models that simulate the world in a compressed form, to plan ahead without running anything.</p></aside>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <h3 id="dreams-learning-with-no-teacher">Dreams: learning with no teacher</h3>
+    <p>Because actions are code, ilm can practise on its own. It samples random chains of actions that fit together, runs them in a scratch folder and records where they end up.</p>
+    <figure><img src="https://mohamedkamran.com/writing/media/ilm-start/figure-13.svg" alt="A random chain of three actions from state s0 to s3. The end state s3 is relabelled as the goal." loading="lazy" decoding="async"><figcaption><strong>Figure 13.</strong> A dream: run a random valid chain, then treat wherever it ended as the goal. The chain is a correct plan for that goal by construction.</figcaption></figure>
+  </div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p>The trick is hindsight<a class="fn-ref" href="https://mohamedkamran.com/writing/ilm/#note-17" id="ref-17" aria-label="Note 17">17</a>. Whatever state a chain reached, <span class="key">the chain is a correct plan for reaching it</span>. Every random run becomes a labelled example for the effect model and the picker. Real tasks still count for more than dreams, because dreams come from a different distribution than what users actually ask for.</p>
+  </div>
+  <aside class="margin-col sidenote"><p id="note-17"><a class="note-num" href="https://mohamedkamran.com/writing/ilm/#ref-17" aria-label="Back to note 17 in text">17</a> <strong>hindsight</strong>: Relabelling a run after the fact, so wherever it ended becomes the goal it was “trying” to reach.</p></aside>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <h3 id="compression-keeping-plans-short">Compression: keeping plans short</h3>
+  </div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p>If the same chain of actions keeps appearing in solved plans with the same wiring, it is merged into one new action. This is the BPE<a class="fn-ref" href="https://mohamedkamran.com/writing/ilm/#note-18" id="ref-18" aria-label="Note 18">18</a> idea from tokenizers, applied to plans: common pairs become one token.</p>
+  </div>
+  <aside class="margin-col sidenote"><p id="note-18"><a class="note-num" href="https://mohamedkamran.com/writing/ilm/#ref-18" aria-label="Back to note 18 in text">18</a> <strong>BPE</strong>: Byte-pair encoding. Tokenizers build their vocabulary with it, by repeatedly merging the most common pair of symbols into one.</p></aside>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <figure><img src="https://mohamedkamran.com/writing/media/ilm-start/figure-14.svg" alt="Three plans that all contain the pair B C. After merging, the pair is one block and the plans are shorter." loading="lazy" decoding="async"><figcaption><strong>Figure 14.</strong> Compression on a toy corpus. Each row is a solved plan and each letter is an action. The pair that keeps appearing becomes one action, and every plan that used it gets shorter.</figcaption></figure>
+    <p>Each merge adds one choice to the library but removes steps from every plan that used it, and plan length is what makes search explode. Merges favour what recent jobs use, not only what was common long ago. A merge is committed only if every past plan that used the chain, rewritten to call the new action, <span class="key">reproduces its recorded run exactly</span>. If a merged action ever fails, it is split back into its parts, and only the broken part is planned again.</p>
+    <h3 id="try-cheap-first">Try cheap first</h3>
+    <p>For each job, ilm climbs a ladder and <span class="key">stops at the first rung that works</span>:</p>
+    <figure><img src="https://mohamedkamran.com/writing/media/ilm-start/figure-15.svg" alt="Five steps from cheap to costly: replay, first guess, wider search, repair, ask the big AI." loading="lazy" decoding="async"><figcaption><strong>Figure 15.</strong> The ladder each job climbs, from cheap and instant to slow and costly.</figcaption></figure>
+  </div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <ol><li><strong>Replay:</strong> a saved action already fits the job.</li><li><strong>First guess:</strong> the picker’s best plan, checked in the sandbox.</li><li><strong>Wider search:</strong> a best-first search<a class="fn-ref" href="https://mohamedkamran.com/writing/ilm/#note-19" id="ref-19" aria-label="Note 19">19</a> over about 32 candidates per step.</li><li><strong>Repair:</strong> split a failing merged action, or write a small adapter<a class="fn-ref" href="https://mohamedkamran.com/writing/ilm/#note-20" id="ref-20" aria-label="Note 20">20</a> between two actions that almost fit.</li><li><strong>Ask the big AI:</strong> the large model writes a new action, which is saved, so that kind of job won’t need it again.</li></ol>
+  </div>
+  <aside class="margin-col sidenote"><p id="note-19"><a class="note-num" href="https://mohamedkamran.com/writing/ilm/#ref-19" aria-label="Back to note 19 in text">19</a> <strong>best-first search</strong>: A search that always expands the most promising partial plan next.</p><p id="note-20"><a class="note-num" href="https://mohamedkamran.com/writing/ilm/#ref-20" aria-label="Back to note 20 in text">20</a> <strong>adapter</strong>: A small piece of glue code that converts one action’s output into the form the next action needs.</p></aside>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p>Because checking is exact, more tries give real accuracy. If each sampled plan is right with probability <em>p</em>, running <em>R</em> of them succeeds with probability</p>
+    <p class="eq" role="math">1 − (1 − <em>p</em>)<sup><em>R</em></sup></p>
+    <figure><img src="https://mohamedkamran.com/writing/media/ilm-start/figure-16.svg" alt="Curve of success probability against number of plans run, for a 10 percent chance per plan. It rises fast then flattens, reaching 0.958 at 30 plans." loading="lazy" decoding="async"><figcaption><strong>Figure 16.</strong> Why more tries help when checking is exact: the formula above with p = 0.1. Real tries are correlated, so a real curve sits lower.</figcaption></figure>
+    <p>A plan is accepted only when every step feeds the final answer and the result passes the same review as any other job. An accepted plan is <span class="key">compiled into one ordinary action</span>, so the next job of its kind is a plain replay at the cheapest rung.</p>
+    <h3 id="a-small-local-model-as-the-brain">A small local model as the brain</h3>
+    <p>A language model of about 1.7 billion parameters (LFM3-1.7B) runs locally and takes over jobs that would otherwise need the large model:</p>
+  </div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <ul><li><strong>Proposing plans.</strong> Its output is constrained<a class="fn-ref" href="https://mohamedkamran.com/writing/ilm/#note-21" id="ref-21" aria-label="Note 21">21</a> to the names of actions that exist and can run, so <span class="key">it can’t invent one</span>. It is also trained with the action addresses as new tokens<a class="fn-ref" href="https://mohamedkamran.com/writing/ilm/#note-22" id="ref-22" aria-label="Note 22">22</a>, learning from the task-and-plan pairs ilm saves from every solved job. It writes a whole plan as a short string of codes.</li><li><strong>Writing glue.</strong> When two actions almost fit, it writes many small adapters. Each one is gated and tested, and only one that passes is kept.</li><li><strong>Learning from search.</strong> Search with exact checking finds better plans than the model finds alone. The model can then be trained on those plans, which gives a loop that improves itself with no human labels.</li></ul>
+  </div>
+  <aside class="margin-col sidenote"><p id="note-21"><a class="note-num" href="https://mohamedkamran.com/writing/ilm/#ref-21" aria-label="Back to note 21 in text">21</a> <strong>constrained</strong>: The model can only produce names from a fixed list. This is enforced while it generates, not checked afterwards.</p><p id="note-22"><a class="note-num" href="https://mohamedkamran.com/writing/ilm/#ref-22" aria-label="Back to note 22 in text">22</a> <strong>tokens</strong>: The units a language model reads and writes, roughly pieces of words.</p></aside>
+</div>
+<div class="band section-head post-section">
+  <div class="main-col"><h2 id="why-it-could-matter" class="section-title">Why it could matter</h2></div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <ul><li>Agents get cheaper and faster with use, because solved work turns into code.</li><li>Picking an action is designed to cost the same no matter how many actions there are.</li><li>Every plan is proven by running it, not trusted because a model said so.</li><li>Plans get shorter over time as common chains merge.</li><li>Most of it runs on a laptop.</li></ul>
+  </div>
+</div>
+<div class="band section-head post-section">
+  <div class="main-col"><h2 id="disadvantages" class="section-title">Disadvantages</h2></div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <ul><li><strong>Some actions can’t be practised.</strong> Actions with outside effects, like sending an email, can’t be run at random, so they learn only from real runs.</li><li><strong>Contracts are weak for new actions.</strong> An action with only a few runs gives little evidence about what it needs and makes.</li><li><strong>Actions belong to their environment.</strong> A library is learned against one set of tools, so it has to be adjusted for each environment. If a tool changes (it is renamed, takes new inputs or returns something different), the actions that call it break. ilm keeps a separate library per environment and notices when results drift, but a broken action still has to be fixed or taught again.</li></ul>
+  </div>
+</div>
+<div class="band section-head post-section">
+  <div class="main-col"><h2 id="whats-next" class="section-title">What’s next</h2></div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p>What I’m working on next:</p>
+    <ul><li><strong>Train the picker</strong> on solved jobs and practice runs, so the address tree alone finds the right action at any library size.</li><li><strong>Repair actions when tools change:</strong> find the call that broke and rewrite only that part, checked against past runs.</li><li><strong>Carry experience across environments:</strong> when ilm meets a new environment or a different set of tools, build its actions on the fly from what it learned elsewhere, instead of starting from an empty library.</li></ul>
+  </div>
+</div>
+<div class="band section-head post-section">
+  <div class="main-col"><h2 id="references" class="section-title">References</h2></div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <ol><li><a href="https://arxiv.org/abs/2609.39235" rel="noopener">The Planning Limits of Latent World Models</a>: short horizons</li><li><a href="https://arxiv.org/abs/2610.03137" rel="noopener">Keeping JEPA World Models Plannable When Little of the Frame Moves</a>: the inverse loss</li><li><a href="https://arxiv.org/html/2601.21947" rel="noopener">ToolWeaver</a>: hierarchical codes for tools</li><li><a href="https://arxiv.org/html/2402.10450v3" rel="noopener">PRISE</a>: BPE over action sequences</li><li><a href="https://arxiv.org/pdf/2605.09985" rel="noopener">Prospective Compression in Human Abstraction Learning</a></li><li><a href="https://www.alphaxiv.org/abs/2607.04235.md" rel="noopener">Hindsight Supervised Learning</a>: relabelling dreams</li><li><a href="https://arxiv.org/html/2411.08706v3" rel="noopener">Searching Latent Program Spaces</a>: search at test time</li><li><a href="https://huggingface.co/LiquidAI/LFM3-1.7B" rel="noopener">LFM3-1.7B</a></li></ol>
+  </div>
+</div>]]></content:encoded>
+    </item>
+    <item>
+      <title>Meet Syntheo, the workspace for AI agents</title>
+      <link>https://mohamedkamran.com/writing/meet-syntheo/</link>
+      <guid>https://mohamedkamran.com/writing/meet-syntheo/</guid>
+      <pubDate>Sun, 27 Sep 2026 00:00:00 GMT</pubDate>
+      <description>A developer environment and boardroom for AI agents, built for collaboration, security and control, and running on the subscriptions you already pay for.</description>
+      <content:encoded><![CDATA[<div class="band essay">
+  <div class="main-col">
+    <p><a href="https://getsyntheo.com" rel="noopener">Syntheo</a> is a developer environment and boardroom for AI agents. You give an agent a clear task, it works inside a project you choose, and you review the result before you keep it.</p>
+    <p>Most AI coding tools are one assistant bolted onto an editor. Syntheo is built the other way round: <strong>a full environment where agents are part of the workflow itself</strong>, with a better harness underneath and you in charge of every change.</p>
+  </div>
+</div>
+<div class="band section-head post-section">
+  <div class="main-col"><h2 id="a-boardroom-for-your-agents" class="section-title">A boardroom for your agents</h2></div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p>Some work is one task. Some is ten tasks that can run side by side. For the second kind, Syntheo has <strong>Autonomy</strong>, a literal boardroom and set of meeting spaces where agents plan, collaborate and execute, even over long runs.</p>
+    <ul><li><strong>General Hall</strong> is for triage, ideas and stand-alone tasks.</li><li><strong>Named rooms</strong> group the tasks behind one initiative, with a shared objective and clear ownership for each agent.</li><li><strong>Conductor</strong> turns one larger objective into rooms and tasks, then starts, steers and stops the workers. You keep the final call.</li></ul>
+    <p>The same work has three views: <strong>Exposé</strong> shows where agents are working, <strong>Kanban</strong> shows task status, and <strong>Detailed</strong> brings a room’s conversations and changes together.</p>
+    <figure><img src="https://mohamedkamran.com/writing/media/meet-syntheo/expose.avif" alt="Exposé view: agents grouped in circular rooms, each labelled with its task and workspace" loading="lazy" decoding="async"><figcaption>Exposé shows every agent at work, grouped by room.</figcaption></figure>
+    <figure><img src="https://mohamedkamran.com/writing/media/meet-syntheo/kanban.avif" alt="Kanban board for a room with Planning, In Progress and Completed columns" loading="lazy" decoding="async"><figcaption>Kanban tracks a room’s tasks from planning to done.</figcaption></figure>
+  </div>
+</div>
+<div class="band section-head post-section">
+  <div class="main-col"><h2 id="bring-the-subscriptions-you-already-have" class="section-title">Bring the subscriptions you already have</h2></div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p>The subscriptions you already pay for become fuel for the agent. Syntheo connects to eligible plans over OAuth, or to any provider with an API key:</p>
+    <div class="table-wrap"><table><thead><tr><th>What you have</th><th>Connect it as</th></tr></thead><tbody><tr><td>Claude Pro or Max</td><td>Anthropic</td></tr><tr><td>ChatGPT Plus or Pro</td><td>OpenAI Codex</td></tr><tr><td>GitHub Copilot</td><td>GitHub Copilot</td></tr><tr><td>A provider API account</td><td>The matching provider</td></tr></tbody></table></div>
+    <p>Custom and local endpoints work too. Each task goes to the model that handles it best, and you can swap providers between tasks or drop one entirely without breaking your workflow. You are never locked into a single vendor.</p>
+    <p>Models are set per <strong>preset</strong>: Standard for everyday work, Hunter for hard planning and debugging, Design for interface work, Browser for anything that needs the web, and Custom presets for specialist workflows you repeat.</p>
+  </div>
+</div>
+<div class="band section-head post-section">
+  <div class="main-col"><h2 id="a-better-harness" class="section-title">A better harness</h2></div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p>The harness is where Syntheo earns its keep:</p>
+    <ul><li><strong>Smarter scheduling.</strong> More agents in flight and less waiting. The scheduler keeps every swarm moving at full speed.</li><li><strong>Up to 90% less on inference.</strong> Work is routed to the model that handles it cheapest, and most of it runs on plans you already pay for.</li><li><strong>Intellisense for tools.</strong> Agents know your tools the way your editor knows your code: the right command and arguments, first time.</li><li><strong>Dynamic context.</strong> The right files, history and decisions travel with each task, and long threads are compressed before they get noisy. Agents pick up where you left off instead of starting cold.</li></ul>
+  </div>
+</div>
+<div class="band section-head post-section">
+  <div class="main-col"><h2 id="four-ways-to-work" class="section-title">Four ways to work</h2></div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p>Every task starts with a mode that says what kind of work you want:</p>
+    <div class="table-wrap"><table><thead><tr><th>Mode</th><th>Use it when</th></tr></thead><tbody><tr><td>Submit</td><td>You want the task done: Syntheo inspects, changes, checks and summarizes</td></tr><tr><td>Ask</td><td>You want an explanation or comparison, with no edits</td></tr><tr><td>Architect</td><td>You want a reviewable plan before anything is built</td></tr><tr><td>Debug</td><td>Something is wrong and the cause is unclear</td></tr></tbody></table></div>
+    <p>Type <code>@</code> in the composer to point the agent at exactly the file, folder, skill or tool it should use.</p>
+    <figure><img src="https://mohamedkamran.com/writing/media/meet-syntheo/browser.avif" alt="A task auditing a local site, with the agent's findings on the left and the built-in browser on the right" loading="lazy" decoding="async"><figcaption>A task checking a local site in the built-in Browser.</figcaption></figure>
+  </div>
+</div>
+<div class="band section-head post-section">
+  <div class="main-col"><h2 id="you-stay-in-control" class="section-title">You stay in control</h2></div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p>Work is scoped to the workspace you select. Tools that write files, run commands, touch Git or reach the network can stay on <strong>Ask</strong>, so each request pauses for you to read it and allow it once, for the current turn, or not at all. You can stop or redirect a run at any point.</p>
+    <p><strong>Virtual Edits</strong> keep risky changes in a separate layer. You review the diff, and only <strong>Apply Layer</strong> brings them into your project. Applying never stages, commits or pushes anything on its own.</p>
+  </div>
+</div>
+<div class="band section-head post-section">
+  <div class="main-col"><h2 id="everything-built-in" class="section-title">Everything built in</h2></div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <ul><li><strong>Terminal and Browser</strong> panels to run commands and reproduce web behavior.</li><li><strong>Code Atlas</strong>, a map of your codebase that helps agents find the right places in large or unfamiliar projects.</li><li><strong>Scheduled Tasks</strong> that run a saved prompt at a set time, so work happens while you’re away.</li><li><strong>Mobile Companion</strong>, for following tasks and answering approvals from your iPhone.</li><li><strong>Privacy Veil</strong>, which hides the Syntheo window from supported meeting and recording apps.</li><li><strong>Skills and MCP tools</strong> from the Marketplace, each kept on Ask until you trust it.</li></ul>
+    <figure><img src="https://mohamedkamran.com/writing/media/meet-syntheo/code-atlas.avif" alt="Code Atlas: a map of a codebase with symbols clustered by area" loading="lazy" decoding="async"><figcaption>Code Atlas maps a codebase so agents can find their way around it.</figcaption></figure>
+    <figure><img src="https://mohamedkamran.com/writing/media/meet-syntheo/mobile.avif" alt="Two iPhones running the Syntheo app, one listing threads and one following a task" loading="lazy" decoding="async"><figcaption>Mobile Companion keeps your tasks and approvals in your pocket.</figcaption></figure>
+    <p>There’s a command line too, for starting a task from any terminal or script:</p>
+    <pre><code class="language-bash">syntheo ~/Projects/app &quot;plan the settings update&quot; --action architect</code></pre>
+  </div>
+</div>
+<div class="band section-head post-section">
+  <div class="main-col"><h2 id="get-started" class="section-title">Get started</h2></div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p>Syntheo is local first, and the 0.4 series is out now for macOS, Windows and Linux. Download it at <a href="https://getsyntheo.com" rel="noopener">getsyntheo.com</a>, connect a provider, add a workspace and ask your first question. The <a href="https://getsyntheo.com/docs" rel="noopener">documentation</a> walks you from install to your first reviewed change in a few minutes.</p>
+  </div>
+</div>]]></content:encoded>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 235" role="img" aria-label="The state before and after an action are encoded. A predictor guesses the after-vector from the before-vector and the action. A second head guesses the action from both vectors." width="680" height="235"><style>svg{--ink:#121211;--text:#2c2c29;--bg:#f3f3f0;--surface:#ebebe7;--soft:#6c6c67;--muted:#6c6c67;--faint:#92928c;--line:#c4c4be;--line-strong:#c4c4be;--accent:#143aa2;--accent-c:#143aa2;--accent-bg:#e2e7f2;--good:#2e7a52;--good-bg:#e3eee6;--bad:#a23314;--bad-bg:#f3e3dc;--s-base:#c4622f;--s-ilm:#143aa2;--sans:Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;overflow:visible}text{font-family:Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif}svg{width:100%;height:auto;display:block;overflow:visible}svg text{font-family:var(--sans);fill:var(--ink);letter-spacing:-.005em;font-size:13px}svg .soft{fill:var(--soft)}.box{fill:var(--bg);stroke:var(--line);stroke-width:1.2px}.hi{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5px}.ok{fill:var(--good-bg);stroke:var(--good);stroke-width:1.5px}.no{fill:var(--bad-bg);stroke:var(--bad);stroke-width:1.5px}.wire{stroke:var(--line);stroke-width:1.2px;fill:none}.wire-hi{stroke:var(--accent);stroke-width:2px;fill:none}.dash{stroke-dasharray:5 4}.arr{stroke:var(--soft);stroke-width:1.2px;fill:none;marker-end:url(#ah)}.arr-hi{stroke:var(--accent);stroke-width:1.6px;fill:none;marker-end:url(#ah-hi)}.dot{fill:var(--accent)}.ring{fill:none;stroke:var(--soft);stroke-width:1.2px}.ring-hi{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.6px}.curve{stroke:var(--accent);stroke-width:2px;fill:none}.axis{stroke:var(--soft);stroke-width:1.2px;fill:none}.tri{fill:var(--bad-bg);stroke:var(--bad);stroke-width:1.2px}.tri-ok{fill:var(--good-bg);stroke:var(--good);stroke-width:1.2px}.arc{fill:none;stroke-width:1.6px;stroke-dasharray:5 4}.arc.bad{stroke:var(--bad)}.arc.okk{stroke:var(--good)}.arc.far{stroke:var(--soft)}.arc.pick{stroke:var(--accent);stroke-width:2.4px;stroke-dasharray:none}svg.viz .ax{fill:var(--soft);font-size:12px}svg.viz .grid{stroke:var(--line);stroke-width:1px;stroke-dasharray:2 4}svg.viz .base{stroke:var(--soft);stroke-width:1px}svg.viz .l-base{stroke:var(--s-base);stroke-width:2px;fill:none}svg.viz .d-base{fill:var(--s-base);stroke:var(--bg);stroke-width:2px}svg.viz .l-ilm{stroke:var(--s-ilm);stroke-width:2px;fill:none}svg.viz .d-ilm{fill:var(--s-ilm);stroke:var(--bg);stroke-width:2px}svg.viz .end{fill:var(--ink);font-size:13px;font-weight:600}svg.viz .hit{fill:#0000;cursor:help;text-decoration:none}svg.viz .hit:hover,svg.viz .hit:focus,svg.viz .hit.on{fill:var(--ink);fill-opacity:.05;outline:none}</style>
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--soft)"/></marker>
+      <marker id="ah-hi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--accent)"/></marker>
+    </defs>
+  
+<rect class="box" x="20" y="50" width="70" height="36" rx="8"/><text x="55" y="73" text-anchor="middle">s</text>
+<rect class="box" x="120" y="50" width="80" height="36" rx="8"/><text x="160" y="73" text-anchor="middle">E</text>
+<rect class="hi" x="230" y="50" width="50" height="36" rx="8"/><text x="255" y="73" text-anchor="middle">h</text>
+<rect class="hi" x="310" y="50" width="50" height="36" rx="18"/><text x="335" y="73" text-anchor="middle">z</text>
+<rect class="hi" x="400" y="50" width="70" height="36" rx="8"/><text x="435" y="73" text-anchor="middle">P</text>
+<rect class="hi" x="510" y="50" width="50" height="36" rx="18"/><text x="535" y="73" text-anchor="middle">ẑ′</text>
+<path class="arr" d="M90 68 L118 68"/><path class="arr" d="M200 68 L228 68"/><path class="arr" d="M280 68 L308 68"/><path class="arr" d="M360 68 L398 68"/><path class="arr" d="M470 68 L508 68"/>
+<text x="435" y="16" text-anchor="middle">a, θ</text><path class="arr" d="M435 22 L435 48"/>
+<rect class="box" x="20" y="165" width="70" height="36" rx="8"/><text x="55" y="188" text-anchor="middle">s′</text>
+<rect class="box" x="120" y="165" width="80" height="36" rx="8"/><text x="160" y="188" text-anchor="middle">E</text>
+<rect class="hi" x="230" y="165" width="50" height="36" rx="8"/><text x="255" y="188" text-anchor="middle">h</text>
+<rect class="hi" x="310" y="165" width="50" height="36" rx="18"/><text x="335" y="188" text-anchor="middle">z′</text>
+<path class="arr" d="M90 183 L118 183"/><path class="arr" d="M200 183 L228 183"/><path class="arr" d="M280 183 L308 183"/>
+<path class="arr" d="M55 86 L55 163"/><text x="63" y="122" class="soft">run a for real</text><text x="63" y="138" class="soft">(sandbox)</text>
+<path class="arr-hi dash" d="M535 88 L535 183 L362 183" style="marker-start:url(#ah-hi)"/>
+<text x="545" y="140" style="fill:var(--accent);font-weight:700">L_pred</text><text x="545" y="157" class="soft">guess vs real</text>
+<rect class="hi" x="300" y="110" width="70" height="30" rx="8"/><text x="335" y="130" text-anchor="middle">q</text>
+<path class="arr" d="M335 86 L335 108"/><path class="arr" d="M335 165 L335 142"/>
+<path class="arr" d="M370 125 L410 125"/><text x="416" y="122">which action?</text><text x="416" y="139" style="fill:var(--accent);font-weight:700">L_inv</text>
+<text x="160" y="104" text-anchor="middle" class="soft">frozen</text><text x="160" y="219" text-anchor="middle" class="soft">frozen</text>
+<text x="20" y="232" class="soft">grey = frozen or given · blue = trained</text>
+</svg>

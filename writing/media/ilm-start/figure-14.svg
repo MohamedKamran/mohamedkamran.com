@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 175" role="img" aria-label="Three plans that all contain the pair B C. After merging, the pair is one block and the plans are shorter." width="680" height="175"><style>svg{--ink:#121211;--text:#2c2c29;--bg:#f3f3f0;--surface:#ebebe7;--soft:#6c6c67;--muted:#6c6c67;--faint:#92928c;--line:#c4c4be;--line-strong:#c4c4be;--accent:#143aa2;--accent-c:#143aa2;--accent-bg:#e2e7f2;--good:#2e7a52;--good-bg:#e3eee6;--bad:#a23314;--bad-bg:#f3e3dc;--s-base:#c4622f;--s-ilm:#143aa2;--sans:Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;overflow:visible}text{font-family:Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif}svg{width:100%;height:auto;display:block;overflow:visible}svg text{font-family:var(--sans);fill:var(--ink);letter-spacing:-.005em;font-size:13px}svg .soft{fill:var(--soft)}.box{fill:var(--bg);stroke:var(--line);stroke-width:1.2px}.hi{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5px}.ok{fill:var(--good-bg);stroke:var(--good);stroke-width:1.5px}.no{fill:var(--bad-bg);stroke:var(--bad);stroke-width:1.5px}.wire{stroke:var(--line);stroke-width:1.2px;fill:none}.wire-hi{stroke:var(--accent);stroke-width:2px;fill:none}.dash{stroke-dasharray:5 4}.arr{stroke:var(--soft);stroke-width:1.2px;fill:none;marker-end:url(#ah)}.arr-hi{stroke:var(--accent);stroke-width:1.6px;fill:none;marker-end:url(#ah-hi)}.dot{fill:var(--accent)}.ring{fill:none;stroke:var(--soft);stroke-width:1.2px}.ring-hi{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.6px}.curve{stroke:var(--accent);stroke-width:2px;fill:none}.axis{stroke:var(--soft);stroke-width:1.2px;fill:none}.tri{fill:var(--bad-bg);stroke:var(--bad);stroke-width:1.2px}.tri-ok{fill:var(--good-bg);stroke:var(--good);stroke-width:1.2px}.arc{fill:none;stroke-width:1.6px;stroke-dasharray:5 4}.arc.bad{stroke:var(--bad)}.arc.okk{stroke:var(--good)}.arc.far{stroke:var(--soft)}.arc.pick{stroke:var(--accent);stroke-width:2.4px;stroke-dasharray:none}svg.viz .ax{fill:var(--soft);font-size:12px}svg.viz .grid{stroke:var(--line);stroke-width:1px;stroke-dasharray:2 4}svg.viz .base{stroke:var(--soft);stroke-width:1px}svg.viz .l-base{stroke:var(--s-base);stroke-width:2px;fill:none}svg.viz .d-base{fill:var(--s-base);stroke:var(--bg);stroke-width:2px}svg.viz .l-ilm{stroke:var(--s-ilm);stroke-width:2px;fill:none}svg.viz .d-ilm{fill:var(--s-ilm);stroke:var(--bg);stroke-width:2px}svg.viz .end{fill:var(--ink);font-size:13px;font-weight:600}svg.viz .hit{fill:#0000;cursor:help;text-decoration:none}svg.viz .hit:hover,svg.viz .hit:focus,svg.viz .hit.on{fill:var(--ink);fill-opacity:.05;outline:none}</style>
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--soft)"/></marker>
+      <marker id="ah-hi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--accent)"/></marker>
+    </defs>
+  
+<text x="20" y="22" class="soft">before</text><text x="420" y="22" class="soft">after</text>
+<rect class="box" x="20" y="34" width="40" height="26" rx="6"/><text x="40" y="52" text-anchor="middle">A</text>
+<rect class="hi" x="64" y="34" width="40" height="26" rx="6"/><text x="84" y="52" text-anchor="middle">B</text>
+<rect class="hi" x="108" y="34" width="40" height="26" rx="6"/><text x="128" y="52" text-anchor="middle">C</text>
+<rect class="box" x="152" y="34" width="40" height="26" rx="6"/><text x="172" y="52" text-anchor="middle">D</text>
+<rect class="box" x="20" y="70" width="40" height="26" rx="6"/><text x="40" y="88" text-anchor="middle">E</text>
+<rect class="hi" x="64" y="70" width="40" height="26" rx="6"/><text x="84" y="88" text-anchor="middle">B</text>
+<rect class="hi" x="108" y="70" width="40" height="26" rx="6"/><text x="128" y="88" text-anchor="middle">C</text>
+<rect class="hi" x="20" y="106" width="40" height="26" rx="6"/><text x="40" y="124" text-anchor="middle">B</text>
+<rect class="hi" x="64" y="106" width="40" height="26" rx="6"/><text x="84" y="124" text-anchor="middle">C</text>
+<rect class="box" x="108" y="106" width="40" height="26" rx="6"/><text x="128" y="124" text-anchor="middle">F</text>
+<rect class="box" x="152" y="106" width="40" height="26" rx="6"/><text x="172" y="124" text-anchor="middle">G</text>
+<path class="arr-hi" d="M230 83 L390 83"/><text x="310" y="73" text-anchor="middle" class="soft">merge the commonest pair</text>
+<rect class="box" x="420" y="34" width="40" height="26" rx="6"/><text x="440" y="52" text-anchor="middle">A</text>
+<rect class="hi" x="464" y="34" width="60" height="26" rx="6"/><text x="494" y="52" text-anchor="middle">BC</text>
+<rect class="box" x="528" y="34" width="40" height="26" rx="6"/><text x="548" y="52" text-anchor="middle">D</text>
+<rect class="box" x="420" y="70" width="40" height="26" rx="6"/><text x="440" y="88" text-anchor="middle">E</text>
+<rect class="hi" x="464" y="70" width="60" height="26" rx="6"/><text x="494" y="88" text-anchor="middle">BC</text>
+<rect class="hi" x="420" y="106" width="60" height="26" rx="6"/><text x="450" y="124" text-anchor="middle">BC</text>
+<rect class="box" x="484" y="106" width="40" height="26" rx="6"/><text x="504" y="124" text-anchor="middle">F</text>
+<rect class="box" x="528" y="106" width="40" height="26" rx="6"/><text x="548" y="124" text-anchor="middle">G</text>
+<text x="20" y="160" class="soft">3 plans, 11 steps</text><text x="420" y="160" class="soft">3 plans, 8 steps, 1 new action</text>
+</svg>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#f3f3f0">
+    <title>Write — Mohamed Kamran</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&amp;family=Inter:wght@400;500&amp;family=Newsreader:ital,opsz@0,6..72;1,6..72&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="editor.css">
+    <script type="module" src="editor.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="bar-back" href="../">&larr; Writing</a>
+
+      <label class="picker">
+        <span class="visually-hidden">Open a post</span>
+        <select id="picker" disabled>
+          <option value="">Connect your site folder to open posts</option>
+        </select>
+      </label>
+
+      <div class="modes" role="tablist" aria-label="View">
+        <button type="button" role="tab" data-mode="write">Write</button>
+        <button type="button" role="tab" data-mode="split">Split</button>
+        <button type="button" role="tab" data-mode="preview">Preview</button>
+      </div>
+
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+
+      <div class="actions">
+        <button type="button" id="new" class="ghost" title="New post">New</button>
+        <button type="button" id="delete" class="ghost" hidden>Delete</button>
+        <button type="button" id="connect" class="ghost">Connect folder</button>
+        <button type="button" id="save" class="primary">Publish</button>
+      </div>
+    </header>
+
+    <main class="workspace" id="workspace" data-mode="split">
+      <section class="pane write-pane" id="write-pane" aria-label="Editor">
+        <div class="paper">
+          <textarea id="title" class="title-input" rows="1" placeholder="Title" spellcheck="true" aria-label="Title"></textarea>
+          <textarea id="description" class="desc-input" rows="1" placeholder="A one-line description for the index and link previews" aria-label="Description"></textarea>
+
+          <div class="meta">
+            <label class="meta-field">
+              <span>Date</span>
+              <input type="date" id="date">
+            </label>
+            <label class="meta-field slug-field">
+              <span>/writing/</span>
+              <input type="text" id="slug" placeholder="url-slug" spellcheck="false" autocomplete="off">
+              <span>/</span>
+            </label>
+            <label class="meta-field toggle">
+              <input type="checkbox" id="draft">
+              <span>Draft</span>
+            </label>
+            <span class="count" id="count"></span>
+          </div>
+
+          <textarea id="body" class="body-input" placeholder="Start writing…" spellcheck="true" aria-label="Post"></textarea>
+
+          <details class="help">
+            <summary>Formatting</summary>
+            <dl>
+              <dt><kbd>⌘B</kbd> <kbd>⌘I</kbd> <kbd>⌘K</kbd></dt><dd>bold, italic, link</dd>
+              <dt><code>## Heading</code></dt><dd>section heading (<code>###</code> smaller)</dd>
+              <dt><code>==phrase==</code></dt><dd>cobalt key-phrase highlight</dd>
+              <dt><code>text[^1]</code> … <code>[^1]: note</code></dt><dd>sidenote in the margin</dd>
+              <dt><code>&gt; quote</code></dt><dd>block quote</dd>
+              <dt><code>- item</code> <code>1. item</code></dt><dd>lists</dd>
+              <dt><code>```</code></dt><dd>code block</dd>
+              <dt><code>![alt](src "caption")</code></dt><dd>image with caption</dd>
+              <dt><code>---</code></dt><dd>section rule</dd>
+              <dt><kbd>⌘S</kbd></dt><dd>save &amp; rebuild · <kbd>⌘\</kbd> switch view</dd>
+            </dl>
+          </details>
+        </div>
+      </section>
+
+      <section class="pane preview-pane" aria-label="Preview">
+        <iframe id="preview" title="Preview"></iframe>
+      </section>
+    </main>
+  </body>
+</html>
