@@ -504,20 +504,6 @@ body::after {
   margin-bottom: 0;
 }
 
-.thesis-line {
-  color: var(--ink);
-}
-
-.thesis-line em {
-  color: var(--muted);
-  font-style: italic;
-}
-
-.quiet-prose {
-  color: var(--muted);
-  font-style: italic;
-}
-
 .fn-ref {
   display: inline-block;
   margin-left: 2px;
