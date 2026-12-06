@@ -5,7 +5,7 @@
   "description": "Personal site of Mohamed Kamran. Static HTML, no dependencies.",
   "scripts": {
     "build": "node writing/build.mjs && node scripts/dist.mjs",
-    "dev": "node writing/build.mjs && python3 -m http.server 8000"
+    "dev": "node writing/build.mjs && node scripts/serve.mjs 8000"
   },
   "engines": {
     "node": ">=20"

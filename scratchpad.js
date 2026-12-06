@@ -42,6 +42,7 @@
   let height = 0;
   let dpr = 1;
   let maxScroll = 0;
+  let contentHeight = 0;
   let scene;
   let sprites = [];
   let noteSprites = [];
@@ -79,7 +80,8 @@
   function updateLayout() {
     width = canvas.clientWidth;
     height = canvas.clientHeight;
-    maxScroll = Math.max(0, scrollingElement.scrollHeight - scrollingElement.clientHeight);
+    contentHeight = scrollingElement.scrollHeight;
+    maxScroll = Math.max(0, contentHeight - scrollingElement.clientHeight);
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     const pixelWidth = Math.round(width * dpr);
     const pixelHeight = Math.round(height * dpr);
@@ -306,6 +308,17 @@
     requestFrame();
   }
 
+  // Resizes fire constantly on phones as the browser toolbar slides in and out.
+  // The canvas is sized to the large viewport so its size doesn't change then:
+  // only rebuild when something the layout depends on actually did.
+  function checkLayout() {
+    if (layoutDirty) return;
+    if (canvas.clientWidth !== width || canvas.clientHeight !== height ||
+        Math.abs(scrollingElement.scrollHeight - contentHeight) > 1) {
+      invalidateLayout();
+    }
+  }
+
   function updateScroll() {
     scrollY = window.scrollY;
     requestFrame();
@@ -317,7 +330,7 @@
     if (!motion.matches) requestFrame();
   }
 
-  window.addEventListener("resize", invalidateLayout);
+  window.addEventListener("resize", checkLayout);
   window.addEventListener("afterprint", invalidateLayout);
   window.addEventListener("scroll", updateScroll, { passive: true });
   window.addEventListener("pointermove", (event) => {
@@ -330,7 +343,7 @@
   window.addEventListener("blur", resetPointer);
 
   if (typeof ResizeObserver !== "undefined" && sheet) {
-    new ResizeObserver(invalidateLayout).observe(sheet, { box: "border-box" });
+    new ResizeObserver(checkLayout).observe(sheet, { box: "border-box" });
   }
 
   if (document.fonts) {
