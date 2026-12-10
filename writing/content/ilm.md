@@ -9,7 +9,7 @@ stamp: media/ilm-start/stamp-sunrise.jpg
 ---
 ilm, short for **iterative learning model**, is a runtime I built that makes AI agents cheaper the more they work. When it meets a new kind of job, a large model writes a short script for it. ilm checks the script and saves it as an action. Every later job of that kind is a replay, with no large model involved.
 
-I show the idea on file tasks, a self-driving car and a parkour robot. Then I describe the composer: how ilm answers new jobs using actions it already has, with addresses, learned contracts, an effect model, practice runs and compression.
+I show the idea on file tasks, a self-driving car and a parkour robot. Then I describe the composer: how ilm answers new jobs using actions it already has, with addresses, learned contracts, an effect model, practice runs and compression. I cover what it means for coding, and end with where I think it goes next: a stronger hidden state for more creative retrieval.
 
 ## Learn once, then replay
 
@@ -233,6 +233,25 @@ A language model of about 1.7 billion parameters (LFM3-1.7B) runs locally and ta
 - Plans get shorter over time as common chains merge.
 - Most of it runs on a laptop.
 
+## Implications for coding
+
+Code may be the best fit for ilm. It is deterministic, it is cheap to check, and a scratch checkout is already a sandbox. Coding agents also spend most of their tokens re-reading code and re-solving changes they have made before.
+
+Each part of ilm maps onto a codebase:
+
+- **State** is the repository and its test results.
+- **The effect model's summary** covers its modules, its symbols and which tests pass.
+- **Actions** are changes that keep coming back: rename a symbol everywhere, add a field to an API and its tests, or bump a dependency and fix its callers.
+- **Contracts** are types and tests, like "needs a function with this signature, makes a passing test".
+- **Checking** means compiling, type-checking and running the tests on a scratch copy.
+- **Compression** merges common chains, like "add endpoint, add handler, add test", into one action.
+
+The first time a team makes a kind of change, a large model writes it. After that, ==the same kind of change is a replay==, checked by the project's own tests. The cost per change falls as the codebase's library grows, the same shape as Figure 2.
+
+There are limits. Tests are not a complete spec, so an action can pass every test and still be wrong, and people still need to review changes. Codebases change every day, so actions drift faster than in the file tasks. Changes with outside effects, like deploys or migrations on a real database, can't be practised and learn only from real runs.
+
+The same idea carries to other surfaces with a programmatic interface, like spreadsheets, browsers and design tools. Wherever a result can be checked by running it, solved work can turn into actions.
+
 ## Disadvantages
 
 - **Some actions can't be practised.** Actions with outside effects, like sending an email, can't be run at random, so they learn only from real runs.
@@ -246,6 +265,28 @@ What I'm working on next:
 - **Train the picker** on solved jobs and practice runs, so the address tree alone finds the right action at any library size.
 - **Repair actions when tools change:** find the call that broke and rewrite only that part, checked against past runs.
 - **Carry experience across environments:** when ilm meets a new environment or a different set of tools, build its actions on the fly from what it learned elsewhere, instead of starting from an empty library.
+
+## Future implications
+
+So far, the effect model's **hidden state[^t23]** is a helper. It gives a cheap guess that decides which plans are worth running. I think it can become much more than that. This section is where I think a stronger hidden state leads. It is a direction, not a result yet.
+
+[^t23]: **hidden state**: The compact summary *z* that the effect model keeps of the current state. The model reasons over it instead of the raw files.
+
+Today the summary only has to be good enough to rank about 32 candidates one or two steps ahead. A stronger one would hold more of what matters in a state: which files exist, what is in them and how they relate. If it gets there, three things change.
+
+**Longer imagined plans.** If predictions stay accurate for more steps, the composer can imagine a whole plan before running any of it. The sandbox then confirms a plan instead of searching for one. Short horizons are a known limit of latent world models today, so this is the part that needs the most work.
+
+**Retrieval by effect, not by name.** Addresses find actions by what they *are*: their text, their behaviour and the jobs they solved. A strong hidden state lets ilm ask a different question: ==which action moves this state closest to the goal?==
+
+$$ *a*<sup>⋆</sup> = arg min<sub>*a*</sub> ‖ *P*(*z*, *a*) − *z*<sub>goal</sub> ‖ $$
+
+This is what I mean by **creative retrieval**: finding an action that was built for another job but does what this one needs. An action written to "remove duplicate customer emails" may be exactly what "drop repeated sensor readings" needs. The names share nothing, but the effects are the same. Retrieval by name misses it. Retrieval by effect finds it.
+
+**Analogies between jobs.** In a well-shaped hidden state, the change an action makes becomes a direction, *z*′ − *z*. Jobs that need similar changes point in similar directions, even in different domains. ilm can then chain pieces in ways nobody wrote down, ==because their effects add up to the goal==.
+
+**On code.** A stronger hidden state would help coding in two ways. The effect model could guess which tests a change will fail before the suite runs, so only the promising edits get a full run. And a fix written for one service could be found for a bug in another, because the two changes have the same effect even though the code looks different.
+
+The safety net stays the same. Every plan is still run before it is trusted, so a wild guess costs one sandbox run, not a wrong answer. A stronger hidden state does not replace the ladder. It makes the cheap rungs (first guess and wider search) succeed more often, so fewer jobs reach the large model.
 
 ## References
 

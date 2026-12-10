@@ -35,7 +35,7 @@
         </div>
         <aside class="margin-col post-meta" aria-label="Details">
           <p><time datetime="2026-11-24">24 November 2026</time></p>
-          <p>16 min read</p>
+          <p>19 min read</p>
         </aside>
       </header>
 
@@ -43,7 +43,7 @@
 <div class="band essay">
   <div class="main-col">
     <p>ilm, short for <strong>iterative learning model</strong>, is a runtime I built that makes AI agents cheaper the more they work. When it meets a new kind of job, a large model writes a short script for it. ilm checks the script and saves it as an action. Every later job of that kind is a replay, with no large model involved.</p>
-    <p>I show the idea on file tasks, a self-driving car and a parkour robot. Then I describe the composer: how ilm answers new jobs using actions it already has, with addresses, learned contracts, an effect model, practice runs and compression.</p>
+    <p>I show the idea on file tasks, a self-driving car and a parkour robot. Then I describe the composer: how ilm answers new jobs using actions it already has, with addresses, learned contracts, an effect model, practice runs and compression. I cover what it means for coding, and end with where I think it goes next: a stronger hidden state for more creative retrieval.</p>
   </div>
 </div>
 <div class="band section-head post-section">
@@ -270,6 +270,19 @@ def jump(speed_mps: float = 4.5, angle_deg: float = 30.0,
   </div>
 </div>
 <div class="band section-head post-section">
+  <div class="main-col"><h2 id="implications-for-coding" class="section-title">Implications for coding</h2></div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p>Code may be the best fit for ilm. It is deterministic, it is cheap to check, and a scratch checkout is already a sandbox. Coding agents also spend most of their tokens re-reading code and re-solving changes they have made before.</p>
+    <p>Each part of ilm maps onto a codebase:</p>
+    <ul><li><strong>State</strong> is the repository and its test results.</li><li><strong>The effect model’s summary</strong> covers its modules, its symbols and which tests pass.</li><li><strong>Actions</strong> are changes that keep coming back: rename a symbol everywhere, add a field to an API and its tests, or bump a dependency and fix its callers.</li><li><strong>Contracts</strong> are types and tests, like “needs a function with this signature, makes a passing test”.</li><li><strong>Checking</strong> means compiling, type-checking and running the tests on a scratch copy.</li><li><strong>Compression</strong> merges common chains, like “add endpoint, add handler, add test”, into one action.</li></ul>
+    <p>The first time a team makes a kind of change, a large model writes it. After that, <span class="key">the same kind of change is a replay</span>, checked by the project’s own tests. The cost per change falls as the codebase’s library grows, the same shape as Figure 2.</p>
+    <p>There are limits. Tests are not a complete spec, so an action can pass every test and still be wrong, and people still need to review changes. Codebases change every day, so actions drift faster than in the file tasks. Changes with outside effects, like deploys or migrations on a real database, can’t be practised and learn only from real runs.</p>
+    <p>The same idea carries to other surfaces with a programmatic interface, like spreadsheets, browsers and design tools. Wherever a result can be checked by running it, solved work can turn into actions.</p>
+  </div>
+</div>
+<div class="band section-head post-section">
   <div class="main-col"><h2 id="disadvantages" class="section-title">Disadvantages</h2></div>
 </div>
 <div class="band essay">
@@ -284,6 +297,27 @@ def jump(speed_mps: float = 4.5, angle_deg: float = 30.0,
   <div class="main-col">
     <p>What I’m working on next:</p>
     <ul><li><strong>Train the picker</strong> on solved jobs and practice runs, so the address tree alone finds the right action at any library size.</li><li><strong>Repair actions when tools change:</strong> find the call that broke and rewrite only that part, checked against past runs.</li><li><strong>Carry experience across environments:</strong> when ilm meets a new environment or a different set of tools, build its actions on the fly from what it learned elsewhere, instead of starting from an empty library.</li></ul>
+  </div>
+</div>
+<div class="band section-head post-section">
+  <div class="main-col"><h2 id="future-implications" class="section-title">Future implications</h2></div>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p>So far, the effect model’s <strong>hidden state<a class="fn-ref" href="#note-23" id="ref-23" aria-label="Note 23">23</a></strong> is a helper. It gives a cheap guess that decides which plans are worth running. I think it can become much more than that. This section is where I think a stronger hidden state leads. It is a direction, not a result yet.</p>
+  </div>
+  <aside class="margin-col sidenote"><p id="note-23"><a class="note-num" href="#ref-23" aria-label="Back to note 23 in text">23</a> <strong>hidden state</strong>: The compact summary <em>z</em> that the effect model keeps of the current state. The model reasons over it instead of the raw files.</p></aside>
+</div>
+<div class="band essay">
+  <div class="main-col">
+    <p>Today the summary only has to be good enough to rank about 32 candidates one or two steps ahead. A stronger one would hold more of what matters in a state: which files exist, what is in them and how they relate. If it gets there, three things change.</p>
+    <p><strong>Longer imagined plans.</strong> If predictions stay accurate for more steps, the composer can imagine a whole plan before running any of it. The sandbox then confirms a plan instead of searching for one. Short horizons are a known limit of latent world models today, so this is the part that needs the most work.</p>
+    <p><strong>Retrieval by effect, not by name.</strong> Addresses find actions by what they <em>are</em>: their text, their behaviour and the jobs they solved. A strong hidden state lets ilm ask a different question: <span class="key">which action moves this state closest to the goal?</span></p>
+    <p class="eq" role="math"><em>a</em><sup>⋆</sup> = arg min<sub><em>a</em></sub> ‖ <em>P</em>(<em>z</em>, <em>a</em>) − <em>z</em><sub>goal</sub> ‖</p>
+    <p>This is what I mean by <strong>creative retrieval</strong>: finding an action that was built for another job but does what this one needs. An action written to “remove duplicate customer emails” may be exactly what “drop repeated sensor readings” needs. The names share nothing, but the effects are the same. Retrieval by name misses it. Retrieval by effect finds it.</p>
+    <p><strong>Analogies between jobs.</strong> In a well-shaped hidden state, the change an action makes becomes a direction, <em>z</em>′ − <em>z</em>. Jobs that need similar changes point in similar directions, even in different domains. ilm can then chain pieces in ways nobody wrote down, <span class="key">because their effects add up to the goal</span>.</p>
+    <p><strong>On code.</strong> A stronger hidden state would help coding in two ways. The effect model could guess which tests a change will fail before the suite runs, so only the promising edits get a full run. And a fix written for one service could be found for a bug in another, because the two changes have the same effect even though the code looks different.</p>
+    <p>The safety net stays the same. Every plan is still run before it is trusted, so a wild guess costs one sandbox run, not a wrong answer. A stronger hidden state does not replace the ladder. It makes the cheap rungs (first guess and wider search) succeed more often, so fewer jobs reach the large model.</p>
   </div>
 </div>
 <div class="band section-head post-section">
